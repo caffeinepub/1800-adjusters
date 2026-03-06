@@ -81,3 +81,30 @@
     @apply bg-background text-foreground;
   }
 }
+
+@media (max-width: 640px) {
+  #contact .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-image-col {
+    display: none !important;
+  }
+  .why-choose-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .desktop-nav { display: flex !important; }
+  .mobile-nav { display: none !important; }
+}
+@media (max-width: 768px) {
+  .desktop-nav { display: none !important; }
+  .mobile-nav { display: block !important; }
+}
