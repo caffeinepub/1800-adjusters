@@ -3023,7 +3023,7 @@ export default function App() {
         <section
           id="expert-claim-help"
           style={{
-            background: "#f3f4f6",
+            background: "#ffffff",
             padding: "5rem 1.5rem",
           }}
         >
