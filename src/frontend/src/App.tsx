@@ -1251,49 +1251,317 @@ export default function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
+        {/* ── TESTIMONIALS ── */}
+        <section
+          id="testimonials"
+          style={{ background: "#f5f5f5", padding: "5rem 1.5rem" }}
+        >
+          <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+            {/* Heading */}
+            <h2
+              style={{
+                textAlign: "center",
+                fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
+                fontWeight: 800,
+                color: "#111827",
+                marginBottom: 20,
+              }}
+            >
+              <span style={{ color: "#111827" }}>Client</span>{" "}
+              <span style={{ color: "#22c55e" }}>Success Stories</span>
+            </h2>
+
+            {/* Star rating row */}
             <div
               style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
                 gap: 16,
+                marginBottom: 48,
+              }}
+            >
+              <div
+                style={{
+                  flex: 1,
+                  maxWidth: 80,
+                  height: 1,
+                  background: "linear-gradient(to right, transparent, #d1d5db)",
+                }}
+              />
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span
+                  style={{ color: "#f59e0b", fontSize: 20, letterSpacing: 2 }}
+                >
+                  ★★★★★
+                </span>
+                <span
+                  style={{ fontWeight: 700, color: "#111827", fontSize: 15 }}
+                >
+                  4.9 Rating from 35+ Google Reviews
+                </span>
+              </div>
+              <div
+                style={{
+                  flex: 1,
+                  maxWidth: 80,
+                  height: 1,
+                  background: "linear-gradient(to left, transparent, #d1d5db)",
+                }}
+              />
+            </div>
+
+            {/* Cards grid */}
+            <div
+              className="testimonials-grid"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 28,
+                marginBottom: 40,
               }}
             >
               {[
-                { title: "Fire and Smoke Damage", icon: "🔥" },
-                { title: "Water and Flood Damage", icon: "💧" },
-                { title: "Mold and Mildew Damage", icon: "🏚️" },
-                { title: "Business Interruption", icon: "🏢" },
-                { title: "Hurricane & Tornado Damage", icon: "🌪️" },
-                { title: "Cyber Security Attack", icon: "🔒" },
-                { title: "Wind Damage", icon: "💨" },
-                { title: "Sinkhole Damage", icon: "⛰️" },
-                { title: "Earthquake Damage", icon: "🌍" },
-                { title: "Hail Damage", icon: "🌨️" },
-                { title: "Theft And Vandalism Damage", icon: "🔓" },
-              ].map((claim) => (
+                {
+                  initials: "AA",
+                  avatarBg: "#22c55e",
+                  name: "Avan Andy Panwar",
+                  timeAgo: "1 year ago",
+                  review: (
+                    <>
+                      On 4/2/2023 my warehouse was burglarized. I had all of my
+                      Business property stolen along with my computers. I called
+                      Kevin Decapua...{" "}
+                      <span
+                        style={{
+                          color: "#22c55e",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Read more
+                      </span>
+                    </>
+                  ),
+                  ocid: "testimonials.item.1",
+                },
+                {
+                  initials: "LM",
+                  avatarBg: "#374151",
+                  name: "Lloyd Means",
+                  timeAgo: "1 year ago",
+                  review: (
+                    <>
+                      On 9/4 of this year I had a fire in my garage. All of my
+                      personal items were destroyed and a part of my house was
+                      also affected. I was told by the...{" "}
+                      <span
+                        style={{
+                          color: "#22c55e",
+                          fontWeight: 600,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Read more
+                      </span>
+                    </>
+                  ),
+                  ocid: "testimonials.item.2",
+                },
+                {
+                  initials: "JR",
+                  avatarBg: "#16a34a",
+                  name: "Jessica R.",
+                  timeAgo: "2 years ago",
+                  review: (
+                    <>
+                      "Professional, fast, and fought for every dollar I
+                      deserved. The team at 1800 Adjusters made the entire
+                      claims process stress-free."
+                    </>
+                  ),
+                  ocid: "testimonials.item.3",
+                },
+              ].map((t) => (
                 <div
-                  key={claim.title}
+                  key={t.name}
+                  data-ocid={t.ocid}
                   style={{
-                    background: "#f9fafb",
-                    borderRadius: 10,
-                    padding: "16px 20px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 14,
+                    background: "#fff",
+                    borderRadius: 12,
                     border: "1px solid #e5e7eb",
+                    padding: "1.75rem 1.5rem",
+                    boxShadow: "0 2px 12px rgba(0,0,0,0.07)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 16,
                   }}
                 >
-                  <span style={{ fontSize: 22, flexShrink: 0 }}>
-                    {claim.icon}
-                  </span>
-                  <span
-                    style={{ color: "#374151", fontWeight: 600, fontSize: 14 }}
+                  {/* Top: avatar + name + Google icon */}
+                  <div
+                    style={{ display: "flex", alignItems: "center", gap: 12 }}
                   >
-                    {claim.title}
-                  </span>
+                    <div
+                      style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: "50%",
+                        background: t.avatarBg,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        color: "#fff",
+                        fontWeight: 700,
+                        fontSize: 16,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {t.initials}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div
+                        style={{
+                          fontWeight: 700,
+                          color: "#111827",
+                          fontSize: 15,
+                        }}
+                      >
+                        {t.name}
+                      </div>
+                      <div style={{ color: "#6b7280", fontSize: 13 }}>
+                        {t.timeAgo}
+                      </div>
+                    </div>
+                    {/* Google G icon */}
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      aria-label="Google review"
+                      role="img"
+                    >
+                      <path
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                        fill="#4285f4"
+                      />
+                      <path
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                        fill="#34a853"
+                      />
+                      <path
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                        fill="#fbbc05"
+                      />
+                      <path
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                        fill="#ea4335"
+                      />
+                    </svg>
+                  </div>
+
+                  {/* Quote + review text */}
+                  <div>
+                    <div
+                      style={{
+                        color: "#22c55e",
+                        fontSize: 36,
+                        lineHeight: 1,
+                        fontFamily: "Georgia, serif",
+                        marginBottom: 4,
+                      }}
+                    >
+                      "
+                    </div>
+                    <p
+                      style={{
+                        color: "#374151",
+                        fontSize: 14,
+                        lineHeight: 1.7,
+                        margin: 0,
+                      }}
+                    >
+                      {t.review}
+                    </p>
+                  </div>
+
+                  {/* Stars */}
+                  <div
+                    style={{
+                      color: "#f59e0b",
+                      fontSize: 16,
+                      letterSpacing: 2,
+                      marginTop: "auto",
+                    }}
+                  >
+                    ★★★★★
+                  </div>
                 </div>
               ))}
+            </div>
+
+            {/* Verified badge */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                color: "#6b7280",
+                fontSize: 13,
+              }}
+            >
+              {/* Green shield */}
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
+                  fill="#22c55e"
+                  stroke="#22c55e"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M9 12l2 2 4-4"
+                  stroke="#fff"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Verified by</span>
+              {/* Google G inline */}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                  fill="#4285f4"
+                />
+                <path
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                  fill="#34a853"
+                />
+                <path
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                  fill="#fbbc05"
+                />
+                <path
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                  fill="#ea4335"
+                />
+              </svg>
+              <span style={{ fontWeight: 600, color: "#374151" }}>Google</span>
+              <span>&amp; Trustindex</span>
             </div>
           </div>
         </section>
@@ -1301,7 +1569,7 @@ export default function App() {
         {/* ── HOW IT WORKS ── */}
         <section
           id="how-it-works"
-          style={{ background: "#f3f4f6", padding: "5rem 1.5rem" }}
+          style={{ background: "#fff", padding: "5rem 1.5rem" }}
         >
           <div style={{ maxWidth: 1200, margin: "0 auto" }}>
             <h2
@@ -1310,203 +1578,240 @@ export default function App() {
                 fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
                 fontWeight: 700,
                 color: "#111827",
-                marginBottom: 12,
+                marginBottom: 48,
               }}
             >
               Insurance Claim Assistance
             </h2>
-            <h3
-              style={{
-                textAlign: "center",
-                color: "#374151",
-                fontSize: 18,
-                fontWeight: 600,
-                marginBottom: 16,
-              }}
-            >
-              – How it Works –
-            </h3>
-            <p
-              style={{
-                textAlign: "center",
-                color: "#6b7280",
-                fontSize: 15,
-                marginBottom: 48,
-                maxWidth: 600,
-                margin: "0 auto 48px",
-              }}
-            >
-              When disaster strikes, negotiating your property loss can be
-              overwhelming. As your public adjuster, we will fight for you to
-              get all the money you deserve.
-            </p>
+
             <div
+              className="how-it-works-grid"
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                gap: 24,
+                gridTemplateColumns: "1fr 1fr",
+                gap: "4rem",
+                alignItems: "start",
               }}
             >
-              {[
-                {
-                  num: "1",
-                  title: "Free Initial Consultation",
-                  sub: "We assess your situation at no cost.",
-                },
-                {
-                  num: "2",
-                  title: "Thorough Damage Assessment",
-                  sub: "Our experts uncover all damages, even hidden ones.",
-                },
-                {
-                  num: "3",
-                  title: "Detailed Claim Filing",
-                  sub: "We handle all paperwork and documentation.",
-                },
-                {
-                  num: "4",
-                  title: "Skilled Negotiation",
-                  sub: "We leverage our expertise to maximize your payout.",
-                },
-                {
-                  num: "5",
-                  title: "Claim Resolution",
-                  sub: "We stay with you until you're fully compensated.",
-                },
-              ].map((step) => (
-                <div
-                  key={step.num}
+              {/* Left: image */}
+              <div style={{ lineHeight: 0 }}>
+                <img
+                  src="/assets/generated/adjuster-inspection.dim_600x700.jpg"
+                  alt="Professional public adjuster inspecting property damage"
                   style={{
-                    textAlign: "center",
-                    background: "#fff",
-                    borderRadius: 16,
-                    border: "1px solid #e5e7eb",
-                    padding: "2.5rem 1.5rem",
-                    boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
+                    width: "100%",
+                    borderRadius: 8,
+                    display: "block",
+                    objectFit: "cover",
+                    maxHeight: 520,
+                  }}
+                />
+              </div>
+
+              {/* Right: how it works list */}
+              <div>
+                <h3
+                  style={{
+                    fontSize: 22,
+                    fontWeight: 700,
+                    color: "#111827",
+                    marginBottom: 16,
                   }}
                 >
-                  <div
-                    style={{
-                      position: "relative",
-                      display: "inline-block",
-                      marginBottom: 16,
-                    }}
-                  >
-                    <div
+                  – How it Works
+                </h3>
+                <p
+                  style={{
+                    color: "#374151",
+                    fontSize: 15,
+                    lineHeight: 1.7,
+                    marginBottom: 28,
+                  }}
+                >
+                  When disaster strikes, negotiating your property loss can be
+                  overwhelming. As your public adjuster, we will fight for you
+                  to get all the money you deserve.
+                </p>
+                <ol
+                  style={{
+                    paddingLeft: 20,
+                    margin: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 16,
+                  }}
+                >
+                  {[
+                    {
+                      bold: "Free Initial Consultation",
+                      rest: ": We assess your situation at no cost.",
+                    },
+                    {
+                      bold: "Thorough Damage Assessment",
+                      rest: ": Our experts uncover all damages, even hidden ones.",
+                    },
+                    {
+                      bold: "Detailed Claim Filing",
+                      rest: ": We handle all paperwork and documentation.",
+                    },
+                    {
+                      bold: "Skilled Negotiation",
+                      rest: ": We leverage our expertise to maximize your payout.",
+                    },
+                    {
+                      bold: "Claim Resolution",
+                      rest: ": We stay with you until you're fully compensated.",
+                    },
+                  ].map((step) => (
+                    <li
+                      key={step.bold}
                       style={{
-                        width: 72,
-                        height: 72,
-                        borderRadius: "50%",
-                        border: "2px solid #22c55e",
-                        background: "#f0fdf4",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
+                        color: "#374151",
+                        fontSize: 15,
+                        lineHeight: 1.6,
                       }}
                     >
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="#16a34a"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                        <rect x="8" y="2" width="8" height="4" rx="1" />
-                        <path d="M9 14l2 2 4-4" />
-                      </svg>
-                    </div>
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: -4,
-                        right: -4,
-                        width: 24,
-                        height: 24,
-                        background: "#22c55e",
-                        borderRadius: "50%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#fff",
-                        fontWeight: 700,
-                        fontSize: 12,
-                      }}
-                    >
-                      {step.num}
-                    </div>
-                  </div>
-                  <div
-                    style={{
-                      fontWeight: 700,
-                      color: "#111827",
-                      fontSize: 16,
-                      marginBottom: 6,
-                    }}
-                  >
-                    {step.title}
-                  </div>
-                  <div style={{ color: "#6b7280", fontSize: 14 }}>
-                    {step.sub}
-                  </div>
-                </div>
-              ))}
+                      <strong style={{ color: "#111827" }}>{step.bold}</strong>
+                      {step.rest}
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ── AREAS WE SERVICE ── */}
-        <section style={{ background: "#fff", padding: "5rem 1.5rem" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-            <h2
-              style={{
-                fontSize: "clamp(1.75rem, 3vw, 2.25rem)",
-                fontWeight: 700,
-                color: "#111827",
-                marginBottom: 8,
-                textAlign: "center",
-              }}
-            >
-              Areas We Service
-            </h2>
-            <p
-              style={{
-                textAlign: "center",
-                color: "#374151",
-                fontWeight: 600,
-                fontSize: 16,
-                marginBottom: 12,
-              }}
-            >
-              Long Island, Brooklyn, Queens, and NYC
-            </p>
-            <p
-              style={{
-                textAlign: "center",
-                color: "#6b7280",
-                fontSize: 14,
-                marginBottom: 40,
-              }}
-            >
-              Insurance Claims Adjuster Services for all of Suffolk and Nassau
-              County Long Island, Queens Brooklyn, and Manhattan.
-            </p>
+        {/* ── AREAS WE SERVE ── */}
+        <section
+          style={{
+            background: "#0c141d",
+            padding: "5rem 1.5rem",
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          {/* subtle grid pattern overlay */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage:
+                "radial-gradient(circle at 1px 1px, rgba(34,197,94,0.07) 1px, transparent 0)",
+              backgroundSize: "40px 40px",
+              pointerEvents: "none",
+            }}
+          />
+          {/* green glow top-left */}
+          <div
+            style={{
+              position: "absolute",
+              top: -120,
+              left: -120,
+              width: 400,
+              height: 400,
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, rgba(34,197,94,0.12) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }}
+          />
+          {/* green glow bottom-right */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: -100,
+              right: -100,
+              width: 350,
+              height: 350,
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, rgba(34,197,94,0.10) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }}
+          />
 
+          <div
+            style={{
+              maxWidth: 1200,
+              margin: "0 auto",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            {/* Section header */}
+            <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
+              <p
+                style={{
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#22c55e",
+                  marginBottom: 12,
+                }}
+              >
+                Our Coverage
+              </p>
+              <h2
+                style={{
+                  fontSize: "clamp(2rem, 4vw, 2.75rem)",
+                  fontWeight: 900,
+                  color: "#ffffff",
+                  marginBottom: 8,
+                  lineHeight: 1.15,
+                }}
+              >
+                Areas We{" "}
+                <span
+                  style={{
+                    color: "#22c55e",
+                    position: "relative",
+                    display: "inline-block",
+                  }}
+                >
+                  Serve
+                  <span
+                    style={{
+                      position: "absolute",
+                      bottom: -4,
+                      left: 0,
+                      right: 0,
+                      height: 3,
+                      background: "linear-gradient(90deg, #22c55e, #16a34a)",
+                      borderRadius: 2,
+                    }}
+                  />
+                </span>
+              </h2>
+              <p
+                style={{
+                  color: "#94a3b8",
+                  fontSize: 16,
+                  marginTop: 20,
+                  maxWidth: 560,
+                  marginLeft: "auto",
+                  marginRight: "auto",
+                  lineHeight: 1.65,
+                }}
+              >
+                Proudly serving Long Island, Queens, Brooklyn &amp; NYC —
+                insurance claim adjusters ready in your neighborhood.
+              </p>
+            </div>
+
+            {/* Region cards */}
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                gap: 32,
+                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+                gap: 24,
+                marginBottom: 48,
               }}
             >
               {[
                 {
-                  region: "Long Island",
-                  places: [
+                  title: "Long Island",
+                  items: [
                     "Centereach",
                     "East Setauket",
                     "Freeport",
@@ -1520,8 +1825,8 @@ export default function App() {
                   ],
                 },
                 {
-                  region: "Queens",
-                  places: [
+                  title: "Queens",
+                  items: [
                     "Broad Channel",
                     "Far Rockaway",
                     "Howard Beach",
@@ -1535,8 +1840,8 @@ export default function App() {
                   ],
                 },
                 {
-                  region: "Brooklyn",
-                  places: [
+                  title: "Brooklyn",
+                  items: [
                     "Bergen Beach",
                     "Canarsie",
                     "Coney Island",
@@ -1550,8 +1855,8 @@ export default function App() {
                   ],
                 },
                 {
-                  region: "NYC",
-                  places: [
+                  title: "NYC",
+                  items: [
                     "Battery Park City",
                     "Chelsea",
                     "Chinatown",
@@ -1564,36 +1869,123 @@ export default function App() {
                     "Tribeca",
                   ],
                 },
-              ].map((area) => (
-                <div key={area.region}>
-                  <h4
+              ].map((region) => (
+                <div
+                  key={region.title}
+                  style={{
+                    background: "#1a2332",
+                    borderRadius: 16,
+                    border: "1px solid rgba(34,197,94,0.2)",
+                    padding: "2rem 1.75rem",
+                    position: "relative",
+                    overflow: "hidden",
+                    transition: "border-color 0.2s, transform 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLDivElement).style.borderColor =
+                      "rgba(34,197,94,0.55)";
+                    (e.currentTarget as HTMLDivElement).style.transform =
+                      "translateY(-3px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLDivElement).style.borderColor =
+                      "rgba(34,197,94,0.2)";
+                    (e.currentTarget as HTMLDivElement).style.transform =
+                      "translateY(0)";
+                  }}
+                >
+                  {/* top green accent bar */}
+                  <div
                     style={{
-                      color: "#111827",
-                      fontWeight: 700,
-                      fontSize: 16,
-                      marginBottom: 12,
-                      paddingBottom: 8,
-                      borderBottom: "2px solid #22c55e",
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: 3,
+                      background: "linear-gradient(90deg, #22c55e, #16a34a)",
+                      borderRadius: "16px 16px 0 0",
+                    }}
+                  />
+
+                  {/* map pin icon */}
+                  <div
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 12,
+                      background: "rgba(34,197,94,0.12)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      marginBottom: 16,
                     }}
                   >
-                    {area.region}
-                  </h4>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                        fill="#22c55e"
+                      />
+                      <circle cx="12" cy="9" r="2.5" fill="#0c141d" />
+                    </svg>
+                  </div>
+
+                  {/* region title */}
+                  <h3
+                    style={{
+                      fontSize: 18,
+                      fontWeight: 800,
+                      color: "#ffffff",
+                      marginBottom: 18,
+                      letterSpacing: "-0.01em",
+                    }}
+                  >
+                    {region.title}
+                  </h3>
+
+                  {/* neighborhood list — 2-column mini grid */}
                   <ul
                     style={{
                       listStyle: "none",
                       padding: 0,
                       margin: 0,
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 6,
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr",
+                      gap: "8px 10px",
                     }}
                   >
-                    {area.places.map((place) => (
+                    {region.items.map((name) => (
                       <li
-                        key={place}
-                        style={{ color: "#6b7280", fontSize: 13 }}
+                        key={name}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 5,
+                          fontSize: 12.5,
+                          color: "#cbd5e1",
+                          lineHeight: 1.4,
+                        }}
                       >
-                        {place}
+                        <svg
+                          width="8"
+                          height="8"
+                          viewBox="0 0 8 8"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            cx="4"
+                            cy="4"
+                            r="3"
+                            fill="#22c55e"
+                            opacity="0.7"
+                          />
+                        </svg>
+                        {name}
                       </li>
                     ))}
                   </ul>
@@ -1601,120 +1993,694 @@ export default function App() {
               ))}
             </div>
 
-            {/* Key Benefits */}
+            {/* Full-width green CTA bar */}
             <div
               style={{
-                marginTop: 56,
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-                gap: 16,
+                background:
+                  "linear-gradient(135deg, #15803d 0%, #22c55e 50%, #16a34a 100%)",
+                borderRadius: 16,
+                padding: "2.25rem 2.5rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 20,
+                boxShadow: "0 8px 32px rgba(34,197,94,0.3)",
               }}
             >
-              <h3
-                style={{
-                  gridColumn: "1 / -1",
-                  textAlign: "center",
-                  fontWeight: 700,
-                  color: "#111827",
-                  fontSize: 20,
-                  marginBottom: 8,
-                }}
-              >
-                Key Benefits
-              </h3>
-              {[
-                "Temporary relocation help",
-                "Re-building support",
-                "Legal counsel referral",
-                "Remediation assistance",
-              ].map((benefit) => (
-                <div
-                  key={benefit}
+              <div>
+                <p
                   style={{
-                    background: "#f0fdf4",
-                    borderRadius: 10,
-                    padding: "14px 18px",
-                    color: "#15803d",
-                    fontWeight: 600,
-                    fontSize: 14,
-                    textAlign: "center",
-                    border: "1px solid #bbf7d0",
+                    fontSize: "clamp(1rem, 2vw, 1.25rem)",
+                    fontWeight: 800,
+                    color: "#ffffff",
+                    marginBottom: 4,
+                    lineHeight: 1.3,
                   }}
                 >
-                  {benefit}
+                  Serving All of Long Island, Queens, Brooklyn &amp; Manhattan
+                </p>
+                <p
+                  style={{
+                    fontSize: 14,
+                    color: "rgba(255,255,255,0.85)",
+                    fontWeight: 500,
+                  }}
+                >
+                  Get Your Free Claim Review — No upfront fees, we work for you.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                data-ocid="areas.contact.button"
+                style={{
+                  display: "inline-block",
+                  background: "#ffffff",
+                  color: "#15803d",
+                  fontWeight: 800,
+                  fontSize: 15,
+                  padding: "14px 32px",
+                  borderRadius: 10,
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                  boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
+                  transition: "transform 0.15s",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform =
+                    "scale(1.04)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.transform =
+                    "scale(1)";
+                }}
+              >
+                Start Free Review →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ── KEY BENEFITS ── */}
+        <section style={{ background: "#f8fafc", padding: "5rem 1.5rem" }}>
+          <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+            {/* Header */}
+            <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+              <p
+                style={{
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#22c55e",
+                  marginBottom: 10,
+                }}
+              >
+                What We Provide
+              </p>
+              <h2
+                style={{
+                  fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
+                  fontWeight: 900,
+                  color: "#111827",
+                  marginBottom: 14,
+                  lineHeight: 1.15,
+                }}
+              >
+                Key <span style={{ color: "#22c55e" }}>Benefits</span>
+              </h2>
+              <p
+                style={{
+                  color: "#6b7280",
+                  fontSize: 16,
+                  maxWidth: 560,
+                  margin: "0 auto",
+                  lineHeight: 1.65,
+                }}
+              >
+                From the moment disaster strikes to your final settlement, we
+                provide full-spectrum support every step of the way.
+              </p>
+            </div>
+
+            {/* Cards */}
+            <div
+              className="key-benefits-grid"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(4, 1fr)",
+                gap: 24,
+              }}
+            >
+              {[
+                {
+                  icon: (
+                    <svg
+                      width="36"
+                      height="36"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <polyline
+                        points="9 22 9 12 15 12 15 22"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ),
+                  label: "Temporary Relocation Help",
+                  desc: "We coordinate emergency housing so your family stays safe and comfortable while repairs are underway.",
+                },
+                {
+                  icon: (
+                    <svg
+                      width="36"
+                      height="36"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="2"
+                        y="3"
+                        width="20"
+                        height="14"
+                        rx="2"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M8 21h8M12 17v4"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M7 9l3 3 5-5"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ),
+                  label: "Re-building Support",
+                  desc: "Our network of trusted contractors and restoration specialists ensures your property is fully restored.",
+                },
+                {
+                  icon: (
+                    <svg
+                      width="36"
+                      height="36"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M9 12l2 2 4-4"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ),
+                  label: "Legal Counsel Referral",
+                  desc: "When claims turn complex, we connect you with top insurance attorneys who fight for your rights.",
+                },
+                {
+                  icon: (
+                    <svg
+                      width="36"
+                      height="36"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ),
+                  label: "Remediation Assistance",
+                  desc: "We oversee mold, smoke, and water remediation to ensure all damage is properly documented and resolved.",
+                },
+              ].map((benefit) => (
+                <div
+                  key={benefit.label}
+                  style={{
+                    background: "#fff",
+                    borderRadius: 16,
+                    padding: "2.25rem 1.75rem",
+                    boxShadow: "0 2px 16px rgba(0,0,0,0.07)",
+                    border: "1px solid #e5e7eb",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 14,
+                    transition: "box-shadow 0.2s, transform 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow =
+                      "0 8px 32px rgba(34,197,94,0.18)";
+                    (e.currentTarget as HTMLDivElement).style.transform =
+                      "translateY(-4px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLDivElement).style.boxShadow =
+                      "0 2px 16px rgba(0,0,0,0.07)";
+                    (e.currentTarget as HTMLDivElement).style.transform =
+                      "translateY(0)";
+                  }}
+                >
+                  {/* Icon circle */}
+                  <div
+                    style={{
+                      width: 68,
+                      height: 68,
+                      borderRadius: "50%",
+                      background: "#f0fdf4",
+                      border: "2px solid #bbf7d0",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {benefit.icon}
+                  </div>
+                  {/* Label */}
+                  <h3
+                    style={{
+                      fontSize: 17,
+                      fontWeight: 800,
+                      color: "#111827",
+                      margin: 0,
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {benefit.label}
+                  </h3>
+                  {/* Desc */}
+                  <p
+                    style={{
+                      color: "#6b7280",
+                      fontSize: 14,
+                      lineHeight: 1.7,
+                      margin: 0,
+                      flexGrow: 1,
+                    }}
+                  >
+                    {benefit.desc}
+                  </p>
+                  {/* Green accent bottom line */}
+                  <div
+                    style={{
+                      height: 3,
+                      background: "linear-gradient(90deg, #22c55e, #16a34a)",
+                      borderRadius: 2,
+                      marginTop: 8,
+                    }}
+                  />
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── FIRE & WATER DAMAGE SECTION ── */}
+        {/* ── ARE YOU FILING A FIRE OR WATER DAMAGE CLAIM? ── */}
         <section
           id="about"
           style={{
-            background: "#f3f4f6",
+            background: "#f8faf8",
             padding: "5rem 1.5rem",
+            position: "relative",
+            overflow: "hidden",
           }}
         >
-          <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          {/* Background dot pattern */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage:
+                "radial-gradient(circle at 1px 1px, rgba(34,197,94,0.08) 1px, transparent 0)",
+              backgroundSize: "36px 36px",
+              pointerEvents: "none",
+            }}
+          />
+          {/* Green glow accents */}
+          <div
+            style={{
+              position: "absolute",
+              top: -80,
+              right: -80,
+              width: 360,
+              height: 360,
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%)",
+              pointerEvents: "none",
+            }}
+          />
+
+          <div
+            style={{
+              maxWidth: 1200,
+              margin: "0 auto",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            {/* Section label */}
+            <p
+              style={{
+                fontSize: 13,
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#22c55e",
+                marginBottom: 12,
+                textAlign: "center",
+              }}
+            >
+              Claim Assistance
+            </p>
             <h2
               style={{
-                fontSize: "clamp(1.5rem, 3vw, 2rem)",
-                fontWeight: 700,
-                color: "#111827",
-                marginBottom: 24,
+                fontSize: "clamp(1.85rem, 3.5vw, 2.75rem)",
+                fontWeight: 900,
+                color: "#0c141d",
+                marginBottom: 56,
                 textAlign: "center",
+                lineHeight: 1.15,
               }}
             >
-              Enjoy Peace of Mind for your Fire and Water Damage Insurance Claim
-              with Public Adjusters in Brooklyn, Long Island, and Manhattan
+              Are You Filing a{" "}
+              <span style={{ color: "#16a34a" }}>Fire or Water</span> Damage
+              Claim?
             </h2>
-            <p
+
+            {/* Two-column layout */}
+            <div
+              className="fire-water-grid"
               style={{
-                color: "#374151",
-                fontSize: 15,
-                lineHeight: 1.8,
-                marginBottom: 24,
-                maxWidth: 900,
-                margin: "0 auto 24px",
-                textAlign: "center",
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "4rem",
+                alignItems: "center",
               }}
             >
-              If you have experienced a disaster in your home due to a storm or
-              other issue, then you are facing a frustrating insurance claim.
-              With public adjusters from <strong>1800Adjusters™</strong>, you
-              can quickly and easily resolve your claim in your favor.
-            </p>
-            <p
+              {/* Left: image */}
+              <div
+                style={{
+                  position: "relative",
+                  lineHeight: 0,
+                }}
+              >
+                <img
+                  src="/assets/generated/adjuster-inspection-light.dim_700x900.jpg"
+                  alt="Professional adjuster inspecting property damage"
+                  style={{
+                    width: "100%",
+                    height: 420,
+                    borderRadius: 16,
+                    display: "block",
+                    objectFit: "cover",
+                    objectPosition: "top center",
+                    boxShadow: "0 12px 40px rgba(0,0,0,0.12)",
+                  }}
+                />
+                {/* Green border accent */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    borderRadius: 16,
+                    border: "2px solid rgba(34,197,94,0.4)",
+                    pointerEvents: "none",
+                  }}
+                />
+              </div>
+
+              {/* Right: content */}
+              <div>
+                {/* Claim type tabs */}
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 12,
+                    marginBottom: 32,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  {[
+                    { label: "Fire Damage", icon: "🔥" },
+                    { label: "Water Damage", icon: "💧" },
+                    { label: "Flood Damage", icon: "🌊" },
+                    { label: "Smoke Damage", icon: "💨" },
+                  ].map((tag) => (
+                    <span
+                      key={tag.label}
+                      style={{
+                        background: "rgba(22,163,74,0.08)",
+                        border: "1px solid rgba(22,163,74,0.4)",
+                        color: "#16a34a",
+                        fontWeight: 700,
+                        fontSize: 13,
+                        padding: "6px 14px",
+                        borderRadius: 999,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                      }}
+                    >
+                      <span>{tag.icon}</span>
+                      {tag.label}
+                    </span>
+                  ))}
+                </div>
+
+                <p
+                  style={{
+                    color: "#475569",
+                    fontSize: 16,
+                    lineHeight: 1.75,
+                    marginBottom: 24,
+                  }}
+                >
+                  Fire and water damage can seriously affect your comfort and
+                  safety. With public adjusters from{" "}
+                  <strong style={{ color: "#0c141d" }}>1800Adjusters™</strong>,
+                  you can easily have your damage insurance claim resolved in
+                  your favor.
+                </p>
+                <p
+                  style={{
+                    color: "#475569",
+                    fontSize: 16,
+                    lineHeight: 1.75,
+                    marginBottom: 32,
+                  }}
+                >
+                  We offer commercial and residential services across Long
+                  Island, Brooklyn, and Manhattan, handling cases of any scale
+                  and complexity. During your claim, we provide comprehensive
+                  inspections, file paperwork quickly, and negotiate
+                  aggressively on your behalf.
+                </p>
+
+                {/* Bullet checklist */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 14,
+                    marginBottom: 36,
+                  }}
+                >
+                  {[
+                    "Comprehensive on-site damage inspections",
+                    "Fast paperwork filing to prevent further damage",
+                    "Skilled negotiation to maximize your payout",
+                    "No upfront fees — we only get paid when you do",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      style={{ display: "flex", alignItems: "center", gap: 12 }}
+                    >
+                      <div
+                        style={{
+                          width: 24,
+                          height: 24,
+                          borderRadius: "50%",
+                          background: "rgba(22,163,74,0.12)",
+                          border: "1px solid #16a34a",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#16a34a"
+                          strokeWidth="3"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </div>
+                      <span
+                        style={{
+                          color: "#334155",
+                          fontSize: 15,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* CTA buttons */}
+                <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+                  <a
+                    href="#contact"
+                    data-ocid="fire-water.get_help.button"
+                    style={{
+                      display: "inline-block",
+                      background:
+                        "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
+                      color: "#fff",
+                      fontWeight: 700,
+                      fontSize: 15,
+                      padding: "14px 28px",
+                      borderRadius: 8,
+                      textDecoration: "none",
+                      boxShadow: "0 4px 18px rgba(34,197,94,0.35)",
+                    }}
+                  >
+                    Get Expert Help Now
+                  </a>
+                  <a
+                    href="tel:+18002358783"
+                    data-ocid="fire-water.call.button"
+                    style={{
+                      display: "inline-block",
+                      background: "transparent",
+                      color: "#16a34a",
+                      fontWeight: 700,
+                      fontSize: 15,
+                      padding: "14px 28px",
+                      borderRadius: 8,
+                      textDecoration: "none",
+                      border: "2px solid rgba(22,163,74,0.6)",
+                    }}
+                  >
+                    Call 1-800-235-8783
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom peace-of-mind banner */}
+            <div
               style={{
-                color: "#374151",
-                fontSize: 15,
-                lineHeight: 1.8,
-                maxWidth: 900,
-                margin: "0 auto 24px",
-                textAlign: "center",
+                marginTop: 64,
+                background: "#ffffff",
+                border: "1px solid rgba(22,163,74,0.25)",
+                borderRadius: 16,
+                padding: "2rem 2.5rem",
+                display: "flex",
+                alignItems: "center",
+                gap: 24,
+                flexWrap: "wrap",
+                boxShadow: "0 2px 20px rgba(0,0,0,0.07)",
               }}
             >
-              Offering services across Queens, NY, Manhattan, Long Island, and
-              Brooklyn, our experienced team of licensed and bonded professional
-              public adjusters in New York City, NY, work for you during your
-              water damage claim to ensure that you receive the maximum payout
-              under the terms of your policy.
-            </p>
-            <p
-              style={{
-                color: "#374151",
-                fontSize: 15,
-                lineHeight: 1.8,
-                maxWidth: 900,
-                margin: "0 auto",
-                textAlign: "center",
-                fontWeight: 600,
-              }}
-            >
-              We work for you so that you can enjoy convenience, reliability and
-              integrity during the process.
-            </p>
+              <div
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: 14,
+                  background: "rgba(34,197,94,0.1)",
+                  border: "1px solid rgba(34,197,94,0.3)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
+                    fill="rgba(34,197,94,0.15)"
+                    stroke="#22c55e"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M9 12l2 2 4-4"
+                    stroke="#22c55e"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div style={{ flex: 1 }}>
+                <p
+                  style={{
+                    color: "#0c141d",
+                    fontWeight: 800,
+                    fontSize: 18,
+                    marginBottom: 4,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Enjoy Peace of Mind for Your Fire &amp; Water Damage Claim
+                </p>
+                <p style={{ color: "#64748b", fontSize: 14, margin: 0 }}>
+                  Serving Queens, Manhattan, Long Island &amp; Brooklyn — our
+                  licensed &amp; bonded adjusters work for you, not the
+                  insurance company.
+                </p>
+              </div>
+              <a
+                href="#contact"
+                data-ocid="fire-water.banner.button"
+                style={{
+                  display: "inline-block",
+                  background:
+                    "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: 14,
+                  padding: "12px 24px",
+                  borderRadius: 8,
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                  boxShadow: "0 4px 14px rgba(34,197,94,0.3)",
+                  flexShrink: 0,
+                }}
+              >
+                Start Free Claim Review
+              </a>
+            </div>
           </div>
         </section>
 
@@ -2198,6 +3164,15 @@ export default function App() {
           .hero-photo { display: none !important; }
           .feature-cards-grid { grid-template-columns: 1fr !important; }
           .why-choose-grid { grid-template-columns: 1fr !important; }
+          .testimonials-grid { grid-template-columns: 1fr !important; }
+          .how-it-works-row { flex-direction: column !important; align-items: stretch !important; }
+          .how-it-works-grid { grid-template-columns: 1fr !important; }
+          .step-connector { display: none !important; }
+          .areas-grid { grid-template-columns: 1fr !important; }
+          .areas-columns { grid-template-columns: repeat(2, 1fr) !important; }
+          .key-benefits-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .contact-grid { grid-template-columns: 1fr !important; }
+          .fire-water-grid { grid-template-columns: 1fr !important; }
         }
         @media (min-width: 769px) {
           .mobile-nav { display: none !important; }
