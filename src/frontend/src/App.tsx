@@ -2020,8 +2020,7 @@ export default function App() {
         <section
           id="areas"
           style={{
-            background:
-              "linear-gradient(160deg, #050d14 0%, #081220 40%, #0a1828 70%, #061018 100%)",
+            background: "#0a1628",
             padding: "0 0 5rem",
             position: "relative",
             overflow: "hidden",
