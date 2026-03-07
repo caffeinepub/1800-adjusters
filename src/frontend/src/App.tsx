@@ -80,38 +80,12 @@ export default function App() {
           }}
         >
           {/* Logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 24 24"
-              fill="#22c55e"
-              aria-hidden="true"
-            >
-              <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-            </svg>
-            <div>
-              <div style={{ display: "flex", gap: 4 }}>
-                <span style={{ color: "#fff", fontWeight: 700, fontSize: 18 }}>
-                  1800
-                </span>
-                <span
-                  style={{ color: "#22c55e", fontWeight: 700, fontSize: 18 }}
-                >
-                  ADJUSTERS
-                </span>
-              </div>
-              <div
-                style={{
-                  color: "#9ca3af",
-                  fontSize: 10,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                }}
-              >
-                Public Adjusters
-              </div>
-            </div>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <img
+              src="/assets/uploads/IMG_5502-1.jpeg"
+              alt="1800 Adjusters"
+              style={{ height: 56, width: "auto", objectFit: "contain" }}
+            />
           </div>
 
           {/* Desktop nav */}
@@ -306,7 +280,6 @@ export default function App() {
         <section
           id="home"
           style={{
-            backgroundColor: "#0c141d",
             position: "relative",
             minHeight: 620,
             display: "flex",
@@ -314,66 +287,90 @@ export default function App() {
             overflow: "hidden",
           }}
         >
+          {/* Background image */}
+          <img
+            src="/assets/generated/hero-bg-adjuster.dim_1920x1080.jpg"
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center top",
+              zIndex: 0,
+            }}
+          />
+          {/* Dark overlay — heavier on the left so text pops */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.25) 100%)",
+              zIndex: 1,
+            }}
+          />
+
+          {/* Content */}
           <div
             style={{
               maxWidth: 1200,
               margin: "0 auto",
-              padding: "4rem 1.5rem",
+              padding: "5rem 1.5rem",
               width: "100%",
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "2rem",
-              alignItems: "center",
+              position: "relative",
+              zIndex: 2,
             }}
-            className="hero-grid"
           >
-            {/* Left: copy */}
-            <div>
+            {/* Left-aligned copy — max ~50% width */}
+            <div style={{ maxWidth: 580 }}>
               <h1
                 style={{
                   color: "#fff",
-                  fontSize: "clamp(2rem, 4vw, 3.2rem)",
+                  fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)",
                   fontWeight: 800,
-                  lineHeight: 1.15,
-                  margin: "0 0 16px",
+                  lineHeight: 1.1,
+                  margin: "0 0 20px",
+                  textShadow: "0 2px 8px rgba(0,0,0,0.5)",
                 }}
               >
                 Get The Most From Your{" "}
-                <span style={{ color: "#22c55e", display: "block" }}>
-                  Insurance Claim
-                </span>
+                <span style={{ color: "#22c55e" }}>Insurance Claim</span>
               </h1>
               <p
                 style={{
                   color: "#fff",
-                  fontSize: 17,
-                  lineHeight: 1.6,
-                  marginBottom: 4,
-                  fontWeight: 600,
+                  fontWeight: 700,
+                  fontSize: 18,
+                  margin: "0 0 6px",
+                  textShadow: "0 1px 4px rgba(0,0,0,0.6)",
                 }}
               >
-                Don't face the{" "}
-                <strong style={{ color: "#fff" }}>insurance company</strong>{" "}
-                alone.
+                Don't face the insurance company alone.
               </p>
               <p
                 style={{
-                  color: "#d1d5db",
-                  fontSize: 16,
+                  color: "#e5e7eb",
+                  fontSize: 17,
                   lineHeight: 1.6,
                   marginBottom: 28,
+                  textShadow: "0 1px 4px rgba(0,0,0,0.6)",
                 }}
               >
                 We negotiate to maximize your payout.
               </p>
 
-              {/* Checkmarks */}
-              <div
+              {/* Checkmark bullets */}
+              <ul
                 style={{
+                  listStyle: "none",
+                  padding: 0,
+                  margin: "0 0 32px",
                   display: "flex",
                   flexDirection: "column",
                   gap: 12,
-                  marginBottom: 32,
                 }}
               >
                 {[
@@ -381,96 +378,75 @@ export default function App() {
                   "We work for YOU, not the insurance company",
                   "Thousands of successful claims",
                 ].map((item) => (
-                  <div
+                  <li
                     key={item}
-                    style={{ display: "flex", alignItems: "center", gap: 10 }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      color: "#fff",
+                      fontSize: 16,
+                      textShadow: "0 1px 4px rgba(0,0,0,0.6)",
+                    }}
                   >
                     <svg
-                      width="20"
-                      height="20"
+                      width="22"
+                      height="22"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#22c55e"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
                       aria-hidden="true"
                     >
-                      <polyline points="20 6 9 17 4 12" />
+                      <path
+                        d="M20 6L9 17l-5-5"
+                        stroke="#22c55e"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
-                    <span
-                      style={{ color: "#fff", fontSize: 15, fontWeight: 500 }}
-                    >
-                      {item}
-                    </span>
-                  </div>
+                    {item}
+                  </li>
                 ))}
+              </ul>
+
+              {/* CTA Buttons */}
+              <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <a
+                  href="#contact"
+                  data-ocid="hero.start_audit.button"
+                  style={{
+                    display: "inline-block",
+                    background: "#22c55e",
+                    color: "#fff",
+                    fontWeight: 700,
+                    fontSize: 16,
+                    padding: "15px 30px",
+                    borderRadius: 8,
+                    textDecoration: "none",
+                    boxShadow: "0 4px 14px rgba(34,197,94,0.4)",
+                  }}
+                >
+                  Start Your Free Claim Audit
+                </a>
+                <a
+                  href="#how-it-works"
+                  data-ocid="hero.how_it_works.button"
+                  style={{
+                    display: "inline-block",
+                    background: "transparent",
+                    color: "#fff",
+                    fontWeight: 700,
+                    fontSize: 16,
+                    padding: "15px 30px",
+                    borderRadius: 8,
+                    textDecoration: "none",
+                    border: "2px solid rgba(255,255,255,0.7)",
+                    backdropFilter: "blur(4px)",
+                  }}
+                >
+                  How Our Process Works
+                </a>
               </div>
-
-              {/* CTA Button */}
-              <a
-                href="tel:+18002358783"
-                data-ocid="hero.start_audit.button"
-                style={{
-                  display: "inline-block",
-                  background: "#16a34a",
-                  color: "#fff",
-                  fontWeight: 700,
-                  fontSize: 16,
-                  padding: "14px 32px",
-                  borderRadius: 8,
-                  textDecoration: "none",
-                  marginBottom: 32,
-                  border: "2px solid #22c55e",
-                }}
-              >
-                Call Now 1-800-235-8783
-              </a>
-
-              {/* Before / After */}
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <div style={{ fontSize: 15, color: "#d1d5db" }}>
-                  Insurance Company Offer:{" "}
-                  <span
-                    style={{ color: "#22c55e", fontWeight: 700, fontSize: 17 }}
-                  >
-                    $28,000
-                  </span>
-                </div>
-                <div style={{ fontSize: 15, color: "#d1d5db" }}>
-                  Client Recovery:{" "}
-                  <span
-                    style={{ color: "#22c55e", fontWeight: 700, fontSize: 17 }}
-                  >
-                    $94,500
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: adjuster photo */}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "flex-end",
-              }}
-              className="hero-image-col"
-            >
-              <img
-                src="/assets/generated/adjuster-hero.dim_800x900.jpg"
-                alt="Professional adjuster inspecting damage"
-                style={{
-                  width: "100%",
-                  maxWidth: 480,
-                  height: 520,
-                  objectFit: "cover",
-                  objectPosition: "top center",
-                  borderRadius: 12,
-                  filter: "grayscale(80%) brightness(0.85)",
-                  display: "block",
-                }}
-              />
             </div>
           </div>
         </section>
@@ -614,6 +590,189 @@ export default function App() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ── FEATURE CARDS ── */}
+        <section
+          style={{
+            background: "#f9fafb",
+            padding: "4rem 1.5rem",
+            borderTop: "1px solid #e5e7eb",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: 1200,
+              margin: "0 auto",
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: 32,
+            }}
+            className="feature-cards-grid"
+          >
+            {[
+              {
+                icon: (
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
+                      stroke="#22c55e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                ),
+                title: "Licensed and Insured",
+                desc: "Our team of certified public adjusters is fully licensed and bonded in New York, giving you complete peace of mind throughout your claim process.",
+                href: "#about",
+                ocid: "feature.licensed.button",
+              },
+              {
+                icon: (
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 18v-6a9 9 0 0118 0v6"
+                      stroke="#22c55e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v3z"
+                      stroke="#22c55e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ),
+                title: "24x7 Support When You Need It",
+                desc: "Disasters don't keep business hours. Our adjusters are available around the clock to answer questions and guide you through every step of your claim.",
+                href: "#contact",
+                ocid: "feature.support.button",
+              },
+              {
+                icon: (
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"
+                      stroke="#22c55e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M12 8v4M12 12h.01"
+                      stroke="#22c55e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M9 11h6"
+                      stroke="#22c55e"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="12" cy="11" r="1" fill="#22c55e" />
+                  </svg>
+                ),
+                title: "Maximum Payout for Your Claim",
+                desc: "We negotiate aggressively on your behalf, consistently securing 300–400% more than the insurance company's initial offer for our clients.",
+                href: "#services",
+                ocid: "feature.payout.button",
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                style={{
+                  background: "#fff",
+                  borderRadius: 12,
+                  padding: "2.5rem 2rem",
+                  boxShadow: "0 1px 8px rgba(0,0,0,0.07)",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 16,
+                  border: "1px solid #e5e7eb",
+                  transition: "box-shadow 0.2s",
+                }}
+              >
+                <div
+                  style={{
+                    width: 64,
+                    height: 64,
+                    background: "#f0fdf4",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  {card.icon}
+                </div>
+                <h3
+                  style={{
+                    fontSize: 18,
+                    fontWeight: 700,
+                    color: "#111827",
+                    margin: 0,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  style={{
+                    color: "#6b7280",
+                    fontSize: 15,
+                    lineHeight: 1.7,
+                    margin: 0,
+                    flexGrow: 1,
+                  }}
+                >
+                  {card.desc}
+                </p>
+                <a
+                  href={card.href}
+                  data-ocid={card.ocid}
+                  style={{
+                    display: "inline-block",
+                    background: "#22c55e",
+                    color: "#fff",
+                    fontWeight: 700,
+                    fontSize: 14,
+                    padding: "10px 22px",
+                    borderRadius: 6,
+                    textDecoration: "none",
+                    marginTop: 4,
+                  }}
+                >
+                  Know More
+                </a>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -871,6 +1030,227 @@ export default function App() {
               insurance claim help, you can achieve a favorable outcome and
               secure the maximum payout from your insurance company.
             </p>
+
+            {/* YouTube Video Placeholder */}
+            <div
+              data-ocid="video.canvas_target"
+              style={{
+                maxWidth: 900,
+                margin: "0 auto 56px",
+                borderRadius: 16,
+                overflow: "hidden",
+                boxShadow: "0 8px 40px rgba(0,0,0,0.18)",
+                cursor: "pointer",
+                position: "relative",
+                background: "#111827",
+              }}
+              role="img"
+              aria-label="Video placeholder: Why You Need a Public Adjuster"
+            >
+              {/* 16:9 aspect ratio container */}
+              <div style={{ position: "relative", paddingTop: "56.25%" }}>
+                {/* Dark gradient background mimicking a YouTube thumbnail */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(135deg, #1a2535 0%, #0f1923 40%, #1a2535 100%)",
+                  }}
+                />
+
+                {/* Subtle grid texture overlay */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    backgroundImage:
+                      "repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px)",
+                  }}
+                />
+
+                {/* YouTube-style progress bar at bottom of video area */}
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 52,
+                    left: 0,
+                    right: 0,
+                    height: 4,
+                    background: "rgba(255,255,255,0.15)",
+                    zIndex: 3,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "30%",
+                      height: "100%",
+                      background: "#ff0000",
+                      borderRadius: 2,
+                    }}
+                  />
+                </div>
+
+                {/* YouTube bottom controls bar */}
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    height: 52,
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%)",
+                    zIndex: 3,
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "0 18px",
+                    gap: 14,
+                  }}
+                >
+                  {/* Play icon in controls */}
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="#fff"
+                    aria-hidden="true"
+                  >
+                    <polygon points="5,3 19,12 5,21" />
+                  </svg>
+                  {/* Volume icon */}
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                  {/* Time */}
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: 12,
+                      fontFamily: "monospace",
+                    }}
+                  >
+                    0:00 / 3:42
+                  </span>
+                  {/* Spacer */}
+                  <div style={{ flex: 1 }} />
+                  {/* Settings icon */}
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                  {/* Fullscreen icon */}
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                </div>
+
+                {/* Center: YouTube-style red play button */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    zIndex: 2,
+                    gap: 16,
+                  }}
+                >
+                  {/* Red play button badge */}
+                  <div
+                    style={{
+                      width: 80,
+                      height: 56,
+                      background: "#ff0000",
+                      borderRadius: 14,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      boxShadow: "0 4px 24px rgba(255,0,0,0.5)",
+                    }}
+                  >
+                    {/* YouTube logo SVG */}
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="#fff"
+                      aria-hidden="true"
+                    >
+                      <polygon points="5,3 19,12 5,21" />
+                    </svg>
+                  </div>
+
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: 15,
+                      fontWeight: 600,
+                      letterSpacing: "0.02em",
+                      textShadow: "0 1px 6px rgba(0,0,0,0.7)",
+                    }}
+                  >
+                    Click to Play
+                  </span>
+                </div>
+
+                {/* Video title overlay at bottom-left (above controls bar) */}
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 60,
+                    left: 18,
+                    right: 18,
+                    zIndex: 4,
+                    pointerEvents: "none",
+                  }}
+                >
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      textShadow: "0 1px 6px rgba(0,0,0,0.8)",
+                      background: "rgba(0,0,0,0.45)",
+                      padding: "4px 10px",
+                      borderRadius: 4,
+                    }}
+                  >
+                    Why You Need a Public Adjuster | 1800 Adjusters
+                  </span>
+                </div>
+              </div>
+            </div>
 
             <div
               style={{
@@ -1627,27 +2007,13 @@ export default function App() {
             <div>
               <div
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
                   marginBottom: 12,
                 }}
               >
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="#22c55e"
-                  aria-hidden="true"
-                >
-                  <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
-                </svg>
-                <div>
-                  <span style={{ color: "#fff", fontWeight: 700 }}>1800 </span>
-                  <span style={{ color: "#22c55e", fontWeight: 700 }}>
-                    ADJUSTERS
-                  </span>
-                </div>
+                <span style={{ color: "#fff", fontWeight: 700 }}>1800 </span>
+                <span style={{ color: "#22c55e", fontWeight: 700 }}>
+                  ADJUSTERS
+                </span>
               </div>
               <p style={{ color: "#9ca3af", fontSize: 13, lineHeight: 1.6 }}>
                 Don't settle for less than you deserve. Let 1800Adjusters™ fight
@@ -1830,6 +2196,8 @@ export default function App() {
           .desktop-nav { display: none !important; }
           .mobile-nav { display: flex !important; }
           .hero-photo { display: none !important; }
+          .feature-cards-grid { grid-template-columns: 1fr !important; }
+          .why-choose-grid { grid-template-columns: 1fr !important; }
         }
         @media (min-width: 769px) {
           .mobile-nav { display: none !important; }
