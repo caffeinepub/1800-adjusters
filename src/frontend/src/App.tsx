@@ -319,7 +319,7 @@ export default function App() {
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              objectPosition: "center top",
+              objectPosition: "right top",
               zIndex: 0,
             }}
           />
@@ -388,7 +388,7 @@ export default function App() {
                 We negotiate to maximize your payout.
               </p>
 
-              {/* Checkmark bullets */}
+              {/* Feature bullets with icons */}
               <ul
                 style={{
                   listStyle: "none",
@@ -400,12 +400,89 @@ export default function App() {
                 }}
               >
                 {[
-                  "No upfront fees",
-                  "We work for YOU, not the insurance company",
-                  "Thousands of successful claims",
+                  {
+                    text: "No upfront fees",
+                    icon: (
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="#22c55e"
+                          strokeWidth="2"
+                        />
+                        <path
+                          d="M12 7v1m0 8v1M9.5 9.5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5c0 1.5-2.5 2.5-2.5 4"
+                          stroke="#22c55e"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    ),
+                  },
+                  {
+                    text: "We work for YOU, not the insurance company",
+                    icon: (
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
+                          stroke="#22c55e"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        <circle
+                          cx="9"
+                          cy="7"
+                          r="4"
+                          stroke="#22c55e"
+                          strokeWidth="2"
+                        />
+                        <path
+                          d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                          stroke="#22c55e"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ),
+                  },
+                  {
+                    text: "Thousands of successful claims",
+                    icon: (
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                          stroke="#22c55e"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ),
+                  },
                 ].map((item) => (
                   <li
-                    key={item}
+                    key={item.text}
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -415,22 +492,8 @@ export default function App() {
                       textShadow: "0 1px 4px rgba(0,0,0,0.6)",
                     }}
                   >
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M20 6L9 17l-5-5"
-                        stroke="#22c55e"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    {item}
+                    {item.icon}
+                    {item.text}
                   </li>
                 ))}
               </ul>
@@ -478,12 +541,14 @@ export default function App() {
             {/* RIGHT: lead form card */}
             <div
               style={{
-                background: "rgba(255,255,255,0.97)",
+                background: "rgba(255,255,255,0.92)",
                 borderRadius: 14,
                 padding: "2rem 1.75rem",
-                boxShadow: "0 16px 48px rgba(0,0,0,0.35)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(34,197,94,0.25)",
+                boxShadow:
+                  "0 24px 64px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.30)",
+                backdropFilter: "blur(18px)",
+                WebkitBackdropFilter: "blur(18px)",
+                border: "1px solid rgba(255,255,255,0.6)",
               }}
             >
               {/* Card header */}
@@ -1103,16 +1168,23 @@ export default function App() {
                       gap: 10,
                     }}
                   >
-                    <span
-                      style={{
-                        color: "#22c55e",
-                        fontWeight: 700,
-                        fontSize: 16,
-                        flexShrink: 0,
-                      }}
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      style={{ flexShrink: 0, marginTop: 1 }}
                     >
-                      ✓
-                    </span>
+                      <circle cx="12" cy="12" r="10" fill="#dcfce7" />
+                      <path
+                        d="M7.5 12.5l3 3 6-6"
+                        stroke="#16a34a"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                     <span style={{ color: "#374151", fontSize: 14 }}>
                       {item}
                     </span>
@@ -1221,7 +1293,24 @@ export default function App() {
                           fontWeight: 600,
                         }}
                       >
-                        <span style={{ color: "#22c55e" }}>✓</span> {item}
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <circle cx="12" cy="12" r="10" fill="#dcfce7" />
+                          <path
+                            d="M7.5 12.5l3 3 6-6"
+                            stroke="#16a34a"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        {item}
                       </li>
                     ))}
                   </ul>
@@ -1927,144 +2016,331 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── AREAS WE SERVE ── */}
+        {/* ── PREMIUM COVERAGE SECTION ── */}
         <section
+          id="areas"
           style={{
-            background: "#0c141d",
-            padding: "5rem 1.5rem",
+            background:
+              "linear-gradient(160deg, #050d14 0%, #081220 40%, #0a1828 70%, #061018 100%)",
+            padding: "0 0 5rem",
             position: "relative",
             overflow: "hidden",
           }}
         >
-          {/* subtle grid pattern overlay */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, rgba(34,197,94,0.07) 1px, transparent 0)",
-              backgroundSize: "40px 40px",
-              pointerEvents: "none",
-            }}
-          />
-          {/* green glow top-left */}
-          <div
-            style={{
-              position: "absolute",
-              top: -120,
-              left: -120,
-              width: 400,
-              height: 400,
-              borderRadius: "50%",
-              background:
-                "radial-gradient(circle, rgba(34,197,94,0.12) 0%, transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
-          {/* green glow bottom-right */}
-          <div
-            style={{
-              position: "absolute",
-              bottom: -100,
-              right: -100,
-              width: 350,
-              height: 350,
-              borderRadius: "50%",
-              background:
-                "radial-gradient(circle, rgba(34,197,94,0.10) 0%, transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
+          <style>{`
+            @keyframes pinPulse {
+              0%, 100% { opacity: 1; r: 5; }
+              50% { opacity: 0.6; r: 8; }
+            }
+            @keyframes heatPulse {
+              0%, 100% { opacity: 0.18; }
+              50% { opacity: 0.32; }
+            }
+            @keyframes lineDash {
+              0% { stroke-dashoffset: 200; opacity: 0; }
+              20% { opacity: 0.6; }
+              80% { opacity: 0.6; }
+              100% { stroke-dashoffset: 0; opacity: 0; }
+            }
+            @keyframes coverageCardHover {
+              to { transform: translateY(-6px); }
+            }
+            .coverage-card {
+              background: rgba(255,255,255,0.035);
+              border: 1px solid rgba(34,197,94,0.18);
+              border-radius: 18px;
+              padding: 2rem 1.6rem 1.75rem;
+              position: relative;
+              overflow: hidden;
+              transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+              backdrop-filter: blur(16px);
+              -webkit-backdrop-filter: blur(16px);
+              box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+            }
+            .coverage-card:hover {
+              border-color: rgba(34,197,94,0.55);
+              transform: translateY(-6px);
+              box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.2), 0 0 30px rgba(34,197,94,0.08), inset 0 1px 0 rgba(255,255,255,0.1);
+            }
+            .coverage-cards-grid {
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              gap: 20px;
+            }
+            @media (max-width: 1024px) {
+              .coverage-cards-grid { grid-template-columns: repeat(2, 1fr); }
+            }
+            @media (max-width: 640px) {
+              .coverage-cards-grid { grid-template-columns: 1fr; }
+            }
+          `}</style>
 
+          {/* ── MAP BACKGROUND ── */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 420,
+              opacity: 0.14,
+              pointerEvents: "none",
+              overflow: "hidden",
+            }}
+          >
+            <svg
+              viewBox="0 0 1200 300"
+              preserveAspectRatio="xMidYMid slice"
+              style={{ width: "100%", height: "100%" }}
+              aria-hidden="true"
+            >
+              <defs>
+                <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#22c55e" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+                </radialGradient>
+                <radialGradient id="heatGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#22c55e" stopOpacity="0.9" />
+                  <stop offset="60%" stopColor="#22c55e" stopOpacity="0.3" />
+                  <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+                </radialGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="strongGlow">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Long Island body — rough shape */}
+              <path
+                d="M 580 180 C 590 175 610 170 640 168 C 680 165 720 160 770 155 C 820 150 860 148 900 145 C 940 142 970 140 1010 138 C 1050 136 1080 135 1110 137 C 1140 139 1160 143 1170 148 L 1170 175 C 1160 178 1140 180 1110 180 C 1070 181 1030 180 990 178 C 950 176 910 172 870 170 C 830 168 800 166 760 164 C 720 162 680 163 640 165 C 620 166 600 170 585 175 Z"
+                fill="rgba(34,197,94,0.15)"
+                stroke="rgba(34,197,94,0.4)"
+                strokeWidth="1.5"
+              />
+              {/* South Shore bays */}
+              <path
+                d="M 640 175 C 660 178 690 180 720 178 C 750 176 780 173 810 172 C 840 171 870 171 900 170"
+                fill="none"
+                stroke="rgba(34,197,94,0.3)"
+                strokeWidth="1"
+                strokeDasharray="4 3"
+              />
+              {/* NYC / Brooklyn / Queens blob */}
+              <path
+                d="M 510 145 C 520 140 535 138 548 140 C 560 142 568 148 572 155 C 576 162 575 172 570 178 C 565 184 555 188 545 187 C 535 186 525 182 518 175 C 511 168 507 158 510 145 Z"
+                fill="rgba(34,197,94,0.12)"
+                stroke="rgba(34,197,94,0.35)"
+                strokeWidth="1.5"
+              />
+              {/* Manhattan thin strip */}
+              <path
+                d="M 498 100 C 502 98 508 97 512 99 C 516 101 517 106 516 115 C 515 124 512 132 509 138 C 506 144 503 148 500 148 C 497 148 494 144 493 138 C 492 130 493 120 496 110 C 497 105 497 102 498 100 Z"
+                fill="rgba(34,197,94,0.1)"
+                stroke="rgba(34,197,94,0.3)"
+                strokeWidth="1"
+              />
+              {/* Water bodies */}
+              <path
+                d="M 560 195 C 580 200 620 202 660 200 C 700 198 740 195 780 193"
+                fill="none"
+                stroke="rgba(34,197,94,0.15)"
+                strokeWidth="1"
+              />
+
+              {/* Network lines between locations */}
+              {[
+                { x1: 505, y1: 120, x2: 535, y2: 160 },
+                { x1: 535, y1: 160, x2: 580, y2: 165 },
+                { x1: 580, y1: 165, x2: 650, y2: 160 },
+                { x1: 650, y1: 160, x2: 730, y2: 158 },
+                { x1: 730, y1: 158, x2: 820, y2: 152 },
+                { x1: 820, y1: 152, x2: 950, y2: 148 },
+                { x1: 950, y1: 148, x2: 1060, y2: 145 },
+                { x1: 535, y1: 160, x2: 560, y2: 175 },
+                { x1: 560, y1: 175, x2: 650, y2: 172 },
+                { x1: 505, y1: 120, x2: 498, y2: 105 },
+              ].map((line, idx) => (
+                <line
+                  key={`line-${line.x1}-${line.y1}`}
+                  x1={line.x1}
+                  y1={line.y1}
+                  x2={line.x2}
+                  y2={line.y2}
+                  stroke="#22c55e"
+                  strokeWidth="1"
+                  strokeDasharray="6 4"
+                  strokeOpacity="0.4"
+                  style={{
+                    animation: `lineDash ${3 + (idx % 4) * 0.7}s ease-in-out infinite`,
+                    animationDelay: `${idx * 0.4}s`,
+                  }}
+                />
+              ))}
+
+              {/* Heatmap glows around pin clusters */}
+              {[
+                { cx: 505, cy: 120, r: 45 },
+                { cx: 535, cy: 162, r: 38 },
+                { cx: 660, cy: 160, r: 42 },
+                { cx: 850, cy: 152, r: 40 },
+                { cx: 1060, cy: 145, r: 35 },
+              ].map((h, idx) => (
+                <circle
+                  key={`heat-${h.cx}-${h.cy}`}
+                  cx={h.cx}
+                  cy={h.cy}
+                  r={h.r}
+                  fill="url(#heatGlow)"
+                  style={{
+                    animation: `heatPulse ${2.5 + (idx % 3) * 0.5}s ease-in-out infinite`,
+                    animationDelay: `${idx * 0.3}s`,
+                  }}
+                />
+              ))}
+
+              {/* Location pins */}
+              {[
+                { cx: 505, cy: 120 }, // Manhattan
+                { cx: 522, cy: 142 }, // Lower Manhattan
+                { cx: 535, cy: 160 }, // Brooklyn
+                { cx: 548, cy: 155 }, // Queens
+                { cx: 580, cy: 165 }, // Howard Beach area
+                { cx: 650, cy: 160 }, // Long Island west
+                { cx: 700, cy: 158 }, // Freeport/Lynbrook
+                { cx: 750, cy: 155 }, // Massapequa
+                { cx: 820, cy: 152 }, // Long Beach / Port Jeff area
+                { cx: 900, cy: 148 }, // Sound Beach
+                { cx: 950, cy: 146 }, // Stony Brook
+                { cx: 1000, cy: 144 }, // Port Jefferson
+                { cx: 1060, cy: 143 }, // Far east LI
+              ].map((pin, idx) => (
+                <g key={`pin-${pin.cx}-${pin.cy}`} filter="url(#strongGlow)">
+                  <circle
+                    cx={pin.cx}
+                    cy={pin.cy}
+                    r="5"
+                    fill="#22c55e"
+                    opacity="0.95"
+                    style={{
+                      animation: `pinPulse ${1.8 + (idx % 5) * 0.3}s ease-in-out infinite`,
+                      animationDelay: `${idx * 0.2}s`,
+                    }}
+                  />
+                  <circle
+                    cx={pin.cx}
+                    cy={pin.cy}
+                    r="10"
+                    fill="#22c55e"
+                    opacity="0.15"
+                  />
+                </g>
+              ))}
+            </svg>
+          </div>
+
+          {/* ── SECTION CONTENT ── */}
           <div
             style={{
               maxWidth: 1200,
               margin: "0 auto",
+              padding: "4rem 1.5rem 0",
               position: "relative",
-              zIndex: 1,
+              zIndex: 2,
             }}
           >
-            {/* Section header */}
+            {/* Heading block */}
             <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
               <p
                 style={{
-                  fontSize: 13,
-                  fontWeight: 700,
-                  letterSpacing: "0.18em",
+                  fontSize: 11,
+                  fontWeight: 800,
+                  letterSpacing: "0.22em",
                   textTransform: "uppercase",
                   color: "#22c55e",
-                  marginBottom: 12,
+                  marginBottom: 16,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 10,
                 }}
               >
-                Our Coverage
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 32,
+                    height: 1,
+                    background:
+                      "linear-gradient(to right, transparent, #22c55e)",
+                  }}
+                />
+                SERVING LONG ISLAND &amp; NYC
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 32,
+                    height: 1,
+                    background:
+                      "linear-gradient(to left, transparent, #22c55e)",
+                  }}
+                />
               </p>
               <h2
                 style={{
-                  fontSize: "clamp(2rem, 4vw, 2.75rem)",
+                  fontSize: "clamp(2rem, 4vw, 3rem)",
                   fontWeight: 900,
                   color: "#ffffff",
-                  marginBottom: 8,
-                  lineHeight: 1.15,
+                  marginBottom: 16,
+                  lineHeight: 1.1,
+                  letterSpacing: "-0.02em",
+                  textShadow: "0 2px 20px rgba(0,0,0,0.5)",
                 }}
               >
-                Areas We{" "}
+                Local Public Adjusters{" "}
                 <span
                   style={{
                     color: "#22c55e",
-                    position: "relative",
-                    display: "inline-block",
+                    textShadow: "0 0 30px rgba(34,197,94,0.4)",
                   }}
                 >
-                  Serve
-                  <span
-                    style={{
-                      position: "absolute",
-                      bottom: -4,
-                      left: 0,
-                      right: 0,
-                      height: 3,
-                      background: "linear-gradient(90deg, #22c55e, #16a34a)",
-                      borderRadius: 2,
-                    }}
-                  />
+                  Near You
                 </span>
               </h2>
               <p
                 style={{
                   color: "#94a3b8",
                   fontSize: 16,
-                  marginTop: 20,
-                  maxWidth: 560,
-                  marginLeft: "auto",
-                  marginRight: "auto",
-                  lineHeight: 1.65,
+                  maxWidth: 520,
+                  margin: "0 auto",
+                  lineHeight: 1.7,
+                  fontWeight: 400,
                 }}
               >
-                Proudly serving Long Island, Queens, Brooklyn &amp; NYC —
-                insurance claim adjusters ready in your neighborhood.
+                Local adjusters available across Long Island, Queens, Brooklyn
+                &amp; Manhattan.
               </p>
             </div>
 
-            {/* Region cards */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: 24,
-                marginBottom: 48,
-              }}
-            >
+            {/* Coverage Cards */}
+            <div className="coverage-cards-grid">
               {[
                 {
                   title: "Long Island",
                   items: [
                     "Centereach",
-                    "East Setauket",
                     "Freeport",
-                    "Lindenhurst",
                     "Long Beach",
+                    "Lynbrook",
                     "Massapequa",
-                    "Mastic and Moriches",
                     "Port Jefferson",
                     "Sound Beach",
                     "Stony Brook",
@@ -2074,15 +2350,13 @@ export default function App() {
                   title: "Queens",
                   items: [
                     "Broad Channel",
-                    "Far Rockaway",
                     "Howard Beach",
                     "Jamaica",
+                    "Ozone Park",
                     "Rockaway Park",
-                    "South Jamaica",
                     "Springfield Gardens",
                     "St. Albans",
                     "Woodhaven",
-                    "Woodside",
                   ],
                 },
                 {
@@ -2091,9 +2365,7 @@ export default function App() {
                     "Bergen Beach",
                     "Canarsie",
                     "Coney Island",
-                    "Flatlands",
                     "Gerritsen Beach",
-                    "Gowanus",
                     "Gravesend",
                     "Mill Basin",
                     "Red Hook",
@@ -2101,7 +2373,7 @@ export default function App() {
                   ],
                 },
                 {
-                  title: "NYC",
+                  title: "Manhattan",
                   items: [
                     "Battery Park City",
                     "Chelsea",
@@ -2116,93 +2388,105 @@ export default function App() {
                   ],
                 },
               ].map((region) => (
-                <div
-                  key={region.title}
-                  style={{
-                    background: "#1a2332",
-                    borderRadius: 16,
-                    border: "1px solid rgba(34,197,94,0.2)",
-                    padding: "2rem 1.75rem",
-                    position: "relative",
-                    overflow: "hidden",
-                    transition: "border-color 0.2s, transform 0.2s",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.borderColor =
-                      "rgba(34,197,94,0.55)";
-                    (e.currentTarget as HTMLDivElement).style.transform =
-                      "translateY(-3px)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLDivElement).style.borderColor =
-                      "rgba(34,197,94,0.2)";
-                    (e.currentTarget as HTMLDivElement).style.transform =
-                      "translateY(0)";
-                  }}
-                >
-                  {/* top green accent bar */}
+                <div key={region.title} className="coverage-card">
+                  {/* Subtle top glow line */}
                   <div
                     style={{
                       position: "absolute",
                       top: 0,
-                      left: 0,
-                      right: 0,
-                      height: 3,
-                      background: "linear-gradient(90deg, #22c55e, #16a34a)",
-                      borderRadius: "16px 16px 0 0",
+                      left: "15%",
+                      right: "15%",
+                      height: 1,
+                      background:
+                        "linear-gradient(90deg, transparent, rgba(34,197,94,0.6), transparent)",
+                    }}
+                  />
+                  {/* Corner glow */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: -40,
+                      right: -40,
+                      width: 120,
+                      height: 120,
+                      borderRadius: "50%",
+                      background:
+                        "radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%)",
+                      pointerEvents: "none",
                     }}
                   />
 
-                  {/* map pin icon */}
+                  {/* Card header: icon + title */}
                   <div
                     style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 12,
-                      background: "rgba(34,197,94,0.12)",
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "center",
-                      marginBottom: 16,
+                      gap: 11,
+                      marginBottom: 22,
                     }}
                   >
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      aria-hidden="true"
+                    {/* Glowing pin icon */}
+                    <div
+                      style={{
+                        width: 38,
+                        height: 38,
+                        borderRadius: 10,
+                        background: "rgba(34,197,94,0.1)",
+                        border: "1px solid rgba(34,197,94,0.25)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        flexShrink: 0,
+                        boxShadow: "0 0 12px rgba(34,197,94,0.2)",
+                      }}
                     >
-                      <path
-                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
-                        fill="#22c55e"
-                      />
-                      <circle cx="12" cy="9" r="2.5" fill="#0c141d" />
-                    </svg>
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                          fill="#22c55e"
+                          style={{ filter: "drop-shadow(0 0 4px #22c55e)" }}
+                        />
+                        <circle cx="12" cy="9" r="2.5" fill="#050d14" />
+                      </svg>
+                    </div>
+                    <h3
+                      style={{
+                        fontSize: 17,
+                        fontWeight: 800,
+                        color: "#f1f5f9",
+                        margin: 0,
+                        letterSpacing: "-0.01em",
+                      }}
+                    >
+                      {region.title}
+                    </h3>
                   </div>
 
-                  {/* region title */}
-                  <h3
+                  {/* Divider */}
+                  <div
                     style={{
-                      fontSize: 18,
-                      fontWeight: 800,
-                      color: "#ffffff",
+                      height: 1,
+                      background:
+                        "linear-gradient(90deg, rgba(34,197,94,0.3), rgba(34,197,94,0.06), transparent)",
                       marginBottom: 18,
-                      letterSpacing: "-0.01em",
                     }}
-                  >
-                    {region.title}
-                  </h3>
+                  />
 
-                  {/* neighborhood list — 2-column mini grid */}
+                  {/* Neighborhood list */}
                   <ul
                     style={{
                       listStyle: "none",
                       padding: 0,
                       margin: 0,
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: "8px 10px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 9,
                     }}
                   >
                     {region.items.map((name) => (
@@ -2211,24 +2495,35 @@ export default function App() {
                         style={{
                           display: "flex",
                           alignItems: "center",
-                          gap: 5,
-                          fontSize: 12.5,
-                          color: "#cbd5e1",
-                          lineHeight: 1.4,
+                          gap: 8,
+                          color: "#94a3b8",
+                          fontSize: 13.5,
+                          fontWeight: 500,
+                          lineHeight: 1.3,
                         }}
                       >
                         <svg
-                          width="8"
-                          height="8"
-                          viewBox="0 0 8 8"
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
                           aria-hidden="true"
+                          style={{ flexShrink: 0 }}
                         >
                           <circle
-                            cx="4"
-                            cy="4"
+                            cx="7"
+                            cy="7"
                             r="3"
                             fill="#22c55e"
-                            opacity="0.7"
+                            opacity="0.8"
+                          />
+                          <circle
+                            cx="7"
+                            cy="7"
+                            r="5.5"
+                            fill="none"
+                            stroke="#22c55e"
+                            strokeWidth="0.5"
+                            opacity="0.3"
                           />
                         </svg>
                         {name}
@@ -2239,40 +2534,39 @@ export default function App() {
               ))}
             </div>
 
-            {/* Full-width green CTA bar */}
+            {/* Bottom CTA bar */}
             <div
               style={{
+                marginTop: 48,
                 background:
-                  "linear-gradient(135deg, #15803d 0%, #22c55e 50%, #16a34a 100%)",
+                  "linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(21,128,61,0.15) 100%)",
+                border: "1px solid rgba(34,197,94,0.25)",
                 borderRadius: 16,
-                padding: "2.25rem 2.5rem",
+                padding: "2rem 2.5rem",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
                 flexWrap: "wrap",
                 gap: 20,
-                boxShadow: "0 8px 32px rgba(34,197,94,0.3)",
+                backdropFilter: "blur(12px)",
+                boxShadow:
+                  "0 4px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
             >
               <div>
                 <p
                   style={{
-                    fontSize: "clamp(1rem, 2vw, 1.25rem)",
+                    fontSize: "clamp(1rem, 2vw, 1.2rem)",
                     fontWeight: 800,
                     color: "#ffffff",
                     marginBottom: 4,
                     lineHeight: 1.3,
+                    letterSpacing: "-0.01em",
                   }}
                 >
                   Serving All of Long Island, Queens, Brooklyn &amp; Manhattan
                 </p>
-                <p
-                  style={{
-                    fontSize: 14,
-                    color: "rgba(255,255,255,0.85)",
-                    fontWeight: 500,
-                  }}
-                >
+                <p style={{ fontSize: 14, color: "#64748b", fontWeight: 500 }}>
                   Get Your Free Claim Review — No upfront fees, we work for you.
                 </p>
               </div>
@@ -2280,28 +2574,50 @@ export default function App() {
                 href="#contact"
                 data-ocid="areas.contact.button"
                 style={{
-                  display: "inline-block",
-                  background: "#ffffff",
-                  color: "#15803d",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  background:
+                    "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
+                  color: "#fff",
                   fontWeight: 800,
                   fontSize: 15,
-                  padding: "14px 32px",
+                  padding: "14px 28px",
                   borderRadius: 10,
                   textDecoration: "none",
                   whiteSpace: "nowrap",
-                  boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
-                  transition: "transform 0.15s",
+                  boxShadow: "0 4px 20px rgba(34,197,94,0.35)",
+                  transition: "transform 0.15s, box-shadow 0.15s",
+                  letterSpacing: "0.01em",
                 }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform =
-                    "scale(1.04)";
+                    "translateY(-2px)";
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                    "0 8px 28px rgba(34,197,94,0.5)";
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLAnchorElement).style.transform =
-                    "scale(1)";
+                    "translateY(0)";
+                  (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                    "0 4px 20px rgba(34,197,94,0.35)";
                 }}
               >
-                Start Free Review →
+                Start Free Review
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
               </a>
             </div>
           </div>
@@ -2560,74 +2876,15 @@ export default function App() {
           style={{
             background: "#f3f4f6",
             padding: "5rem 1.5rem",
-            position: "relative",
-            overflow: "hidden",
           }}
         >
-          {/* Background dot pattern */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, rgba(34,197,94,0.08) 1px, transparent 0)",
-              backgroundSize: "36px 36px",
-              pointerEvents: "none",
-            }}
-          />
-          {/* Green glow accents */}
-          <div
-            style={{
-              position: "absolute",
-              top: -80,
-              right: -80,
-              width: 360,
-              height: 360,
-              borderRadius: "50%",
-              background:
-                "radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
-
           <div
             style={{
               maxWidth: 1200,
               margin: "0 auto",
-              position: "relative",
-              zIndex: 1,
             }}
           >
-            {/* Section label */}
-            <p
-              style={{
-                fontSize: 13,
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                color: "#22c55e",
-                marginBottom: 12,
-                textAlign: "center",
-              }}
-            >
-              Claim Assistance
-            </p>
-            <h2
-              style={{
-                fontSize: "clamp(1.85rem, 3.5vw, 2.75rem)",
-                fontWeight: 900,
-                color: "#0c141d",
-                marginBottom: 56,
-                textAlign: "center",
-                lineHeight: 1.15,
-              }}
-            >
-              Are You Filing a{" "}
-              <span style={{ color: "#16a34a" }}>Fire or Water</span> Damage
-              Claim?
-            </h2>
-
-            {/* Two-column layout */}
+            {/* Two-column layout: left = content, right = image */}
             <div
               className="fire-water-grid"
               style={{
@@ -2637,46 +2894,39 @@ export default function App() {
                 alignItems: "center",
               }}
             >
-              {/* Left: image */}
-              <div
-                style={{
-                  position: "relative",
-                  lineHeight: 0,
-                }}
-              >
-                <img
-                  src="/assets/generated/adjuster-inspection-light.dim_700x900.jpg"
-                  alt="Professional adjuster inspecting property damage"
-                  style={{
-                    width: "100%",
-                    height: 420,
-                    borderRadius: 16,
-                    display: "block",
-                    objectFit: "cover",
-                    objectPosition: "top center",
-                    boxShadow: "0 12px 40px rgba(0,0,0,0.12)",
-                  }}
-                />
-                {/* Green border accent */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    borderRadius: 16,
-                    border: "2px solid rgba(34,197,94,0.4)",
-                    pointerEvents: "none",
-                  }}
-                />
-              </div>
-
-              {/* Right: content */}
+              {/* Left: headline + copy + checklist + CTAs */}
               <div>
+                <p
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 700,
+                    letterSpacing: "0.16em",
+                    textTransform: "uppercase",
+                    color: "#16a34a",
+                    marginBottom: 12,
+                  }}
+                >
+                  Claim Assistance
+                </p>
+                <h2
+                  style={{
+                    fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
+                    fontWeight: 900,
+                    color: "#0c141d",
+                    marginBottom: 20,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Are You Filing a{" "}
+                  <span style={{ color: "#16a34a" }}>Fire or Water</span> Damage
+                  Claim?
+                </h2>
                 <p
                   style={{
                     color: "#475569",
                     fontSize: 16,
                     lineHeight: 1.75,
-                    marginBottom: 24,
+                    marginBottom: 18,
                   }}
                 >
                   Fire and water damage can seriously affect your comfort and
@@ -2690,206 +2940,542 @@ export default function App() {
                     color: "#475569",
                     fontSize: 16,
                     lineHeight: 1.75,
+                    marginBottom: 18,
+                  }}
+                >
+                  We offer commercial and residential services across{" "}
+                  <strong style={{ color: "#0c141d" }}>Long Island</strong>,{" "}
+                  <strong style={{ color: "#0c141d" }}>Brooklyn</strong>, and{" "}
+                  <strong style={{ color: "#0c141d" }}>Manhattan</strong>, and
+                  handle cases of any scale and complexity.
+                </p>
+                <p
+                  style={{
+                    color: "#475569",
+                    fontSize: 16,
+                    lineHeight: 1.75,
                     marginBottom: 32,
                   }}
                 >
-                  We offer commercial and residential services across Long
-                  Island, Brooklyn, and Manhattan, handling cases of any scale
-                  and complexity. During your claim, we provide comprehensive
-                  inspections, file paperwork quickly, and negotiate
-                  aggressively on your behalf.
+                  During your fire or water damage claim, we will provide
+                  comprehensive inspections of your property to assess the
+                  damage, filing paperwork quickly so that you can make repairs
+                  before more damage is caused.
                 </p>
+              </div>
 
-                {/* Bullet checklist */}
+              {/* Right: fire/damage image */}
+              <div style={{ position: "relative", lineHeight: 0 }}>
+                <img
+                  src="/assets/generated/house-fire-damage.dim_800x600.jpg"
+                  alt="House fire and property damage representing insurance claim situation"
+                  style={{
+                    width: "100%",
+                    height: 480,
+                    borderRadius: 16,
+                    display: "block",
+                    objectFit: "cover",
+                    objectPosition: "center",
+                    boxShadow: "0 16px 48px rgba(0,0,0,0.18)",
+                  }}
+                />
+                {/* Subtle overlay badge */}
                 <div
                   style={{
+                    position: "absolute",
+                    bottom: 20,
+                    left: 20,
+                    background: "rgba(0,0,0,0.72)",
+                    backdropFilter: "blur(8px)",
+                    borderRadius: 10,
+                    padding: "10px 16px",
                     display: "flex",
-                    flexDirection: "column",
-                    gap: 14,
-                    marginBottom: 36,
+                    alignItems: "center",
+                    gap: 10,
                   }}
                 >
-                  {[
-                    "Comprehensive on-site damage inspections",
-                    "Fast paperwork filing to prevent further damage",
-                    "Skilled negotiation to maximize your payout",
-                    "No upfront fees — we only get paid when you do",
-                  ].map((item) => (
-                    <div
-                      key={item}
-                      style={{ display: "flex", alignItems: "center", gap: 12 }}
-                    >
-                      <div
-                        style={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: "50%",
-                          background: "rgba(22,163,74,0.12)",
-                          border: "1px solid #16a34a",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#16a34a"
-                          strokeWidth="3"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                      </div>
-                      <span
-                        style={{
-                          color: "#334155",
-                          fontSize: 15,
-                          lineHeight: 1.5,
-                        }}
-                      >
-                        {item}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTA buttons */}
-                <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-                  <a
-                    href="#contact"
-                    data-ocid="fire-water.get_help.button"
+                  <div
                     style={{
-                      display: "inline-block",
-                      background:
-                        "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
+                      width: 10,
+                      height: 10,
+                      borderRadius: "50%",
+                      background: "#22c55e",
+                      boxShadow: "0 0 8px rgba(34,197,94,0.7)",
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span
+                    style={{
                       color: "#fff",
-                      fontWeight: 700,
-                      fontSize: 15,
-                      padding: "14px 28px",
-                      borderRadius: 8,
-                      textDecoration: "none",
-                      boxShadow: "0 4px 18px rgba(34,197,94,0.35)",
+                      fontSize: 13,
+                      fontWeight: 600,
                     }}
                   >
-                    Get Expert Help Now
-                  </a>
-                  <a
-                    href="tel:+18002358783"
-                    data-ocid="fire-water.call.button"
-                    style={{
-                      display: "inline-block",
-                      background: "transparent",
-                      color: "#16a34a",
-                      fontWeight: 700,
-                      fontSize: 15,
-                      padding: "14px 28px",
-                      borderRadius: 8,
-                      textDecoration: "none",
-                      border: "2px solid rgba(22,163,74,0.6)",
-                    }}
-                  >
-                    Call 1-800-235-8783
-                  </a>
+                    Available 24/7 — Call 1-800-235-8783
+                  </span>
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Bottom peace-of-mind banner */}
-            <div
-              style={{
-                marginTop: 64,
-                background: "#ffffff",
-                border: "1px solid rgba(22,163,74,0.25)",
-                borderRadius: 16,
-                padding: "2rem 2.5rem",
-                display: "flex",
-                alignItems: "center",
-                gap: 24,
-                flexWrap: "wrap",
-                boxShadow: "0 2px 20px rgba(0,0,0,0.07)",
-              }}
-            >
+        {/* ── CONTACT US FOR EXPERT CLAIM HELP ── */}
+        <section
+          id="expert-claim-help"
+          style={{
+            background: "#f3f4f6",
+            padding: "5rem 1.5rem",
+          }}
+        >
+          <style>{`
+            @keyframes pulse-dot {
+              0%, 100% { opacity: 1; transform: scale(1); }
+              50% { opacity: 0.6; transform: scale(1.4); }
+            }
+            .expert-claim-two-col {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 3.5rem;
+              align-items: stretch;
+            }
+            .expert-claim-list-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 10px 16px;
+            }
+            @media (max-width: 768px) {
+              .expert-claim-two-col {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+              }
+              .expert-claim-list-grid {
+                grid-template-columns: 1fr;
+              }
+            }
+          `}</style>
+          <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+            <div className="expert-claim-two-col">
+              {/* Left: stock photo */}
               <div
                 style={{
-                  width: 56,
-                  height: 56,
-                  borderRadius: 14,
-                  background: "rgba(34,197,94,0.1)",
-                  border: "1px solid rgba(34,197,94,0.3)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
+                  borderRadius: 16,
+                  overflow: "hidden",
+                  boxShadow: "0 8px 40px rgba(0,0,0,0.13)",
+                  position: "relative",
+                  alignSelf: "stretch",
+                  minHeight: 300,
                 }}
               >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"
-                    fill="rgba(34,197,94,0.15)"
-                    stroke="#22c55e"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 12l2 2 4-4"
-                    stroke="#22c55e"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <img
+                  src="/assets/generated/contact-adjuster-woman.dim_600x500.jpg"
+                  alt="Professional female public adjuster reviewing insurance claim documents"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "center top",
+                    display: "block",
+                    position: "absolute",
+                    inset: 0,
+                  }}
+                />
               </div>
-              <div style={{ flex: 1 }}>
+
+              {/* Right: content */}
+              <div style={{ paddingTop: 8 }}>
+                {/* Small label */}
                 <p
                   style={{
-                    color: "#0c141d",
-                    fontWeight: 800,
-                    fontSize: 18,
-                    marginBottom: 4,
-                    lineHeight: 1.3,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    letterSpacing: "0.18em",
+                    textTransform: "uppercase",
+                    color: "#16a34a",
+                    marginBottom: 12,
                   }}
                 >
-                  Enjoy Peace of Mind for Your Fire &amp; Water Damage Claim
+                  CLAIM HELP
                 </p>
-                <p style={{ color: "#64748b", fontSize: 14, margin: 0 }}>
-                  Serving Queens, Manhattan, Long Island &amp; Brooklyn — our
-                  licensed &amp; bonded adjusters work for you, not the
-                  insurance company.
+
+                {/* Heading */}
+                <h2
+                  style={{
+                    fontSize: "clamp(1.75rem, 3vw, 2.4rem)",
+                    fontWeight: 900,
+                    color: "#0c141d",
+                    marginBottom: 16,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Contact Us for Expert{" "}
+                  <span style={{ color: "#16a34a" }}>Claim Help</span>
+                </h2>
+
+                {/* Tagline */}
+                <p
+                  style={{
+                    color: "#475569",
+                    fontSize: 16,
+                    lineHeight: 1.75,
+                    marginBottom: 24,
+                  }}
+                >
+                  Don't settle for less than you deserve. Let{" "}
+                  <strong style={{ color: "#0c141d" }}>1800Adjusters™</strong>{" "}
+                  fight for your rights and maximize your insurance payout
+                  today!
                 </p>
+
+                {/* 24/7 availability badge */}
+                <div
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 9,
+                    background: "#f0fdf4",
+                    border: "1.5px solid #bbf7d0",
+                    borderRadius: 999,
+                    padding: "8px 20px",
+                    marginBottom: 28,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 9,
+                      height: 9,
+                      borderRadius: "50%",
+                      background: "#22c55e",
+                      boxShadow: "0 0 8px rgba(34,197,94,0.7)",
+                      animation: "pulse-dot 1.8s ease-in-out infinite",
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span
+                    style={{
+                      color: "#16a34a",
+                      fontWeight: 700,
+                      fontSize: 14,
+                      letterSpacing: "0.02em",
+                    }}
+                  >
+                    We are here to help! 24/7/365
+                  </span>
+                </div>
+
+                {/* Phone CTA block */}
+                <div
+                  style={{
+                    marginBottom: 28,
+                    paddingBottom: 28,
+                    borderBottom: "1px solid #e5e7eb",
+                  }}
+                >
+                  <p
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 600,
+                      color: "#9ca3af",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                      marginBottom: 6,
+                    }}
+                  >
+                    Call Toll Free
+                  </p>
+                  <a
+                    href="tel:+18002358783"
+                    data-ocid="expert-claim.call.button"
+                    style={{
+                      display: "inline-block",
+                      textDecoration: "none",
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "block",
+                        fontSize: "clamp(1.5rem, 3vw, 2rem)",
+                        fontWeight: 900,
+                        color: "#16a34a",
+                        letterSpacing: "-0.01em",
+                      }}
+                    >
+                      1-800-Adjusters
+                    </span>
+                    <span
+                      style={{
+                        display: "block",
+                        fontSize: "1rem",
+                        fontWeight: 600,
+                        color: "#475569",
+                        marginTop: 2,
+                      }}
+                    >
+                      (1-800-235-8783)
+                    </span>
+                  </a>
+                </div>
+
+                {/* Claim types list — 2-column grid */}
+                <ul
+                  className="expert-claim-list-grid"
+                  style={{
+                    listStyle: "none",
+                    padding: 0,
+                    margin: "0 0 32px",
+                  }}
+                >
+                  {[
+                    {
+                      label: "Fire",
+                      icon: (
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <path
+                            d="M12 2c0 0-4 4-4 8a4 4 0 0 0 8 0c0-1.5-.5-3-1.5-4.5C14 7 13 9 12 9c-1 0-2-1-2-2.5C10 5 11 3.5 12 2z"
+                            fill="#f97316"
+                            stroke="#ea580c"
+                            strokeWidth="0.5"
+                          />
+                          <path
+                            d="M8.5 15.5C7 14.5 6 12.5 6 10.5c0 2.5 1.5 5 3.5 6.5"
+                            stroke="#ea580c"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                          <ellipse
+                            cx="12"
+                            cy="19"
+                            rx="5"
+                            ry="2"
+                            fill="#fca5a5"
+                            opacity="0.5"
+                          />
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "Flood and Water Damage",
+                      icon: (
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <path
+                            d="M12 2C12 2 6 9 6 14a6 6 0 0 0 12 0C18 9 12 2 12 2z"
+                            fill="#60a5fa"
+                            stroke="#2563eb"
+                            strokeWidth="1.2"
+                          />
+                          <path
+                            d="M9 15c1 1 3 1.5 3 1.5s2-.5 3-1.5"
+                            stroke="#2563eb"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "Frozen Pipes",
+                      icon: (
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <rect
+                            x="10"
+                            y="3"
+                            width="4"
+                            height="18"
+                            rx="2"
+                            fill="#bae6fd"
+                            stroke="#0284c7"
+                            strokeWidth="1.2"
+                          />
+                          <path
+                            d="M7 8h10M7 12h10M7 16h10"
+                            stroke="#0ea5e9"
+                            strokeWidth="1"
+                            strokeDasharray="2 2"
+                          />
+                          <path
+                            d="M5 6l2 2M19 6l-2 2M5 18l2-2M19 18l-2-2"
+                            stroke="#7dd3fc"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "Smoke Damage",
+                      icon: (
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <path
+                            d="M8 20c0 0 1-4 4-4s4 4 4 4"
+                            stroke="#6b7280"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M10 16c0 0 .5-3 2-5s1.5-4 .5-5"
+                            stroke="#9ca3af"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M14 16c0 0 1-2 2-3s2-3 1-5"
+                            stroke="#9ca3af"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M6 20h12"
+                            stroke="#374151"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "Business Interruption",
+                      icon: (
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <rect
+                            x="2"
+                            y="7"
+                            width="20"
+                            height="14"
+                            rx="2"
+                            stroke="#16a34a"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"
+                            stroke="#16a34a"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M12 12v4M10 14h4"
+                            stroke="#22c55e"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "Homeowners Insurance Claims",
+                      icon: (
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          aria-hidden="true"
+                          style={{ flexShrink: 0 }}
+                        >
+                          <path
+                            d="M3 12L12 3l9 9"
+                            stroke="#16a34a"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"
+                            stroke="#16a34a"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      ),
+                    },
+                  ].map((claimType) => (
+                    <li
+                      key={claimType.label}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 9,
+                        color: "#1e293b",
+                        fontSize: 15,
+                        fontWeight: 600,
+                        padding: "6px 0",
+                      }}
+                    >
+                      {claimType.icon}
+                      {claimType.label}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Schedule CTA button */}
+                <a
+                  href="#contact"
+                  data-ocid="expert-claim.schedule.button"
+                  style={{
+                    display: "block",
+                    textAlign: "center",
+                    background:
+                      "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
+                    color: "#fff",
+                    fontWeight: 800,
+                    fontSize: 17,
+                    padding: "18px 32px",
+                    borderRadius: 12,
+                    textDecoration: "none",
+                    boxShadow: "0 6px 24px rgba(34,197,94,0.38)",
+                    letterSpacing: "0.01em",
+                    transition: "transform 0.15s ease, box-shadow 0.15s ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.transform =
+                      "translateY(-2px)";
+                    (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                      "0 10px 30px rgba(34,197,94,0.48)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLAnchorElement).style.transform =
+                      "translateY(0)";
+                    (e.currentTarget as HTMLAnchorElement).style.boxShadow =
+                      "0 6px 24px rgba(34,197,94,0.38)";
+                  }}
+                >
+                  Schedule an Inspection
+                </a>
               </div>
-              <a
-                href="#contact"
-                data-ocid="fire-water.banner.button"
-                style={{
-                  display: "inline-block",
-                  background:
-                    "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
-                  color: "#fff",
-                  fontWeight: 700,
-                  fontSize: 14,
-                  padding: "12px 24px",
-                  borderRadius: 8,
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  boxShadow: "0 4px 14px rgba(34,197,94,0.3)",
-                  flexShrink: 0,
-                }}
-              >
-                Start Free Claim Review
-              </a>
             </div>
           </div>
         </section>
@@ -3383,6 +3969,7 @@ export default function App() {
           .key-benefits-grid { grid-template-columns: repeat(2, 1fr) !important; }
           .contact-grid { grid-template-columns: 1fr !important; }
           .fire-water-grid { grid-template-columns: 1fr !important; }
+          .expert-claim-grid { grid-template-columns: 1fr !important; }
         }
         @media (min-width: 769px) {
           .mobile-nav { display: none !important; }
