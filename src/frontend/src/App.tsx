@@ -308,7 +308,7 @@ export default function App() {
             overflow: "hidden",
           }}
         >
-          {/* Background image */}
+          {/* Background image — blurred for depth */}
           <img
             src="/assets/generated/hero-bg-adjuster.dim_1920x1080.jpg"
             alt=""
@@ -321,15 +321,17 @@ export default function App() {
               objectFit: "cover",
               objectPosition: "right top",
               zIndex: 0,
+              filter: "blur(3px) brightness(0.85)",
+              transform: "scale(1.04)",
             }}
           />
-          {/* Dark overlay */}
+          {/* Dark navy gradient overlay for contrast */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.55) 100%)",
+                "linear-gradient(120deg, rgba(5,15,35,0.96) 0%, rgba(5,15,35,0.88) 45%, rgba(5,20,40,0.70) 75%, rgba(5,20,40,0.50) 100%)",
               zIndex: 1,
             }}
           />
@@ -541,14 +543,15 @@ export default function App() {
             {/* RIGHT: lead form card */}
             <div
               style={{
-                background: "rgba(255,255,255,0.92)",
-                borderRadius: 14,
+                background: "rgba(255,255,255,0.93)",
+                borderRadius: 16,
                 padding: "2rem 1.75rem",
                 boxShadow:
-                  "0 24px 64px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.30)",
-                backdropFilter: "blur(18px)",
-                WebkitBackdropFilter: "blur(18px)",
-                border: "1px solid rgba(255,255,255,0.6)",
+                  "0 0 0 1px rgba(34,197,94,0.25), 0 0 40px rgba(34,197,94,0.18), 0 32px 72px rgba(0,0,0,0.60), 0 8px 24px rgba(0,0,0,0.35)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                border: "1.5px solid rgba(34,197,94,0.30)",
+                position: "relative",
               }}
             >
               {/* Card header */}
@@ -2016,249 +2019,114 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── PREMIUM COVERAGE SECTION ── */}
+        {/* ── AREAS WE SERVICE SECTION ── */}
         <section
           id="areas"
           style={{
             background: "#0a1628",
-            padding: "0 0 5rem",
+            padding: "5rem 0",
             position: "relative",
-            overflow: "hidden",
           }}
         >
           <style>{`
-            @keyframes pinPulse {
-              0%, 100% { opacity: 1; r: 5; }
-              50% { opacity: 0.6; r: 8; }
-            }
-            @keyframes heatPulse {
-              0%, 100% { opacity: 0.18; }
-              50% { opacity: 0.32; }
-            }
-            @keyframes lineDash {
-              0% { stroke-dashoffset: 200; opacity: 0; }
-              20% { opacity: 0.6; }
-              80% { opacity: 0.6; }
-              100% { stroke-dashoffset: 0; opacity: 0; }
-            }
-            @keyframes coverageCardHover {
-              to { transform: translateY(-6px); }
-            }
-            .coverage-card {
-              background: rgba(255,255,255,0.04);
-              border: 1px solid rgba(34,197,94,0.45);
-              border-radius: 18px;
-              padding: 2rem 1.6rem 1.75rem;
-              position: relative;
-              overflow: hidden;
-              transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-              backdrop-filter: blur(16px);
-              -webkit-backdrop-filter: blur(16px);
-              box-shadow: 0 4px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(34,197,94,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
-            }
-            .coverage-card:hover {
-              border-color: rgba(34,197,94,0.8);
-              transform: translateY(-6px);
-              box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.3), 0 0 40px rgba(34,197,94,0.12), inset 0 1px 0 rgba(255,255,255,0.1);
-            }
-            .coverage-cards-grid {
+            .areas-two-col {
               display: grid;
-              grid-template-columns: repeat(4, 1fr);
-              gap: 20px;
+              grid-template-columns: 40% 60%;
+              gap: 40px;
+              align-items: start;
             }
-            @media (max-width: 1024px) {
-              .coverage-cards-grid { grid-template-columns: repeat(2, 1fr); }
+            .areas-map-wrapper {
+              border-radius: 14px;
+              overflow: hidden;
+              border: 2px solid rgba(34,197,94,0.45);
+              box-shadow: 0 0 28px rgba(34,197,94,0.15), 0 8px 32px rgba(0,0,0,0.5);
+              position: sticky;
+              top: 80px;
             }
-            @media (max-width: 640px) {
-              .coverage-cards-grid { grid-template-columns: 1fr; }
+            .areas-map-wrapper iframe {
+              display: block;
+              width: 100%;
+              height: 500px;
+              border: 0;
+              filter: grayscale(20%) brightness(0.92) contrast(1.05);
+            }
+            .areas-regions-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 28px 36px;
+            }
+            .areas-region-block h3 {
+              font-size: 16px;
+              font-weight: 800;
+              color: #22c55e;
+              margin: 0 0 14px 0;
+              letter-spacing: 0.04em;
+              text-transform: uppercase;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            }
+            .areas-region-block h3::after {
+              content: '';
+              flex: 1;
+              height: 1px;
+              background: linear-gradient(90deg, rgba(34,197,94,0.4), transparent);
+            }
+            .areas-region-block ul {
+              list-style: none;
+              padding: 0;
+              margin: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 7px;
+            }
+            .areas-region-block li {
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              color: #94a3b8;
+              font-size: 14px;
+              font-weight: 500;
+              line-height: 1.4;
+            }
+            .areas-dot {
+              width: 7px;
+              height: 7px;
+              border-radius: 50%;
+              background: #22c55e;
+              opacity: 0.75;
+              flex-shrink: 0;
+            }
+            @media (max-width: 900px) {
+              .areas-two-col {
+                grid-template-columns: 1fr;
+              }
+              .areas-map-wrapper {
+                position: static;
+              }
+              .areas-map-wrapper iframe {
+                height: 340px;
+              }
+              .areas-regions-grid {
+                grid-template-columns: 1fr 1fr;
+              }
+            }
+            @media (max-width: 540px) {
+              .areas-regions-grid {
+                grid-template-columns: 1fr;
+              }
             }
           `}</style>
 
-          {/* ── MAP BACKGROUND ── */}
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 420,
-              opacity: 0.14,
-              pointerEvents: "none",
-              overflow: "hidden",
-            }}
-          >
-            <svg
-              viewBox="0 0 1200 300"
-              preserveAspectRatio="xMidYMid slice"
-              style={{ width: "100%", height: "100%" }}
-              aria-hidden="true"
-            >
-              <defs>
-                <radialGradient id="pinGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#22c55e" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
-                </radialGradient>
-                <radialGradient id="heatGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#22c55e" stopOpacity="0.9" />
-                  <stop offset="60%" stopColor="#22c55e" stopOpacity="0.3" />
-                  <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
-                </radialGradient>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <filter id="strongGlow">
-                  <feGaussianBlur stdDeviation="5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              {/* Long Island body — rough shape */}
-              <path
-                d="M 580 180 C 590 175 610 170 640 168 C 680 165 720 160 770 155 C 820 150 860 148 900 145 C 940 142 970 140 1010 138 C 1050 136 1080 135 1110 137 C 1140 139 1160 143 1170 148 L 1170 175 C 1160 178 1140 180 1110 180 C 1070 181 1030 180 990 178 C 950 176 910 172 870 170 C 830 168 800 166 760 164 C 720 162 680 163 640 165 C 620 166 600 170 585 175 Z"
-                fill="rgba(34,197,94,0.15)"
-                stroke="rgba(34,197,94,0.4)"
-                strokeWidth="1.5"
-              />
-              {/* South Shore bays */}
-              <path
-                d="M 640 175 C 660 178 690 180 720 178 C 750 176 780 173 810 172 C 840 171 870 171 900 170"
-                fill="none"
-                stroke="rgba(34,197,94,0.3)"
-                strokeWidth="1"
-                strokeDasharray="4 3"
-              />
-              {/* NYC / Brooklyn / Queens blob */}
-              <path
-                d="M 510 145 C 520 140 535 138 548 140 C 560 142 568 148 572 155 C 576 162 575 172 570 178 C 565 184 555 188 545 187 C 535 186 525 182 518 175 C 511 168 507 158 510 145 Z"
-                fill="rgba(34,197,94,0.12)"
-                stroke="rgba(34,197,94,0.35)"
-                strokeWidth="1.5"
-              />
-              {/* Manhattan thin strip */}
-              <path
-                d="M 498 100 C 502 98 508 97 512 99 C 516 101 517 106 516 115 C 515 124 512 132 509 138 C 506 144 503 148 500 148 C 497 148 494 144 493 138 C 492 130 493 120 496 110 C 497 105 497 102 498 100 Z"
-                fill="rgba(34,197,94,0.1)"
-                stroke="rgba(34,197,94,0.3)"
-                strokeWidth="1"
-              />
-              {/* Water bodies */}
-              <path
-                d="M 560 195 C 580 200 620 202 660 200 C 700 198 740 195 780 193"
-                fill="none"
-                stroke="rgba(34,197,94,0.15)"
-                strokeWidth="1"
-              />
-
-              {/* Network lines between locations */}
-              {[
-                { x1: 505, y1: 120, x2: 535, y2: 160 },
-                { x1: 535, y1: 160, x2: 580, y2: 165 },
-                { x1: 580, y1: 165, x2: 650, y2: 160 },
-                { x1: 650, y1: 160, x2: 730, y2: 158 },
-                { x1: 730, y1: 158, x2: 820, y2: 152 },
-                { x1: 820, y1: 152, x2: 950, y2: 148 },
-                { x1: 950, y1: 148, x2: 1060, y2: 145 },
-                { x1: 535, y1: 160, x2: 560, y2: 175 },
-                { x1: 560, y1: 175, x2: 650, y2: 172 },
-                { x1: 505, y1: 120, x2: 498, y2: 105 },
-              ].map((line, idx) => (
-                <line
-                  key={`line-${line.x1}-${line.y1}`}
-                  x1={line.x1}
-                  y1={line.y1}
-                  x2={line.x2}
-                  y2={line.y2}
-                  stroke="#22c55e"
-                  strokeWidth="1"
-                  strokeDasharray="6 4"
-                  strokeOpacity="0.4"
-                  style={{
-                    animation: `lineDash ${3 + (idx % 4) * 0.7}s ease-in-out infinite`,
-                    animationDelay: `${idx * 0.4}s`,
-                  }}
-                />
-              ))}
-
-              {/* Heatmap glows around pin clusters */}
-              {[
-                { cx: 505, cy: 120, r: 45 },
-                { cx: 535, cy: 162, r: 38 },
-                { cx: 660, cy: 160, r: 42 },
-                { cx: 850, cy: 152, r: 40 },
-                { cx: 1060, cy: 145, r: 35 },
-              ].map((h, idx) => (
-                <circle
-                  key={`heat-${h.cx}-${h.cy}`}
-                  cx={h.cx}
-                  cy={h.cy}
-                  r={h.r}
-                  fill="url(#heatGlow)"
-                  style={{
-                    animation: `heatPulse ${2.5 + (idx % 3) * 0.5}s ease-in-out infinite`,
-                    animationDelay: `${idx * 0.3}s`,
-                  }}
-                />
-              ))}
-
-              {/* Location pins */}
-              {[
-                { cx: 505, cy: 120 }, // Manhattan
-                { cx: 522, cy: 142 }, // Lower Manhattan
-                { cx: 535, cy: 160 }, // Brooklyn
-                { cx: 548, cy: 155 }, // Queens
-                { cx: 580, cy: 165 }, // Howard Beach area
-                { cx: 650, cy: 160 }, // Long Island west
-                { cx: 700, cy: 158 }, // Freeport/Lynbrook
-                { cx: 750, cy: 155 }, // Massapequa
-                { cx: 820, cy: 152 }, // Long Beach / Port Jeff area
-                { cx: 900, cy: 148 }, // Sound Beach
-                { cx: 950, cy: 146 }, // Stony Brook
-                { cx: 1000, cy: 144 }, // Port Jefferson
-                { cx: 1060, cy: 143 }, // Far east LI
-              ].map((pin, idx) => (
-                <g key={`pin-${pin.cx}-${pin.cy}`} filter="url(#strongGlow)">
-                  <circle
-                    cx={pin.cx}
-                    cy={pin.cy}
-                    r="5"
-                    fill="#22c55e"
-                    opacity="0.95"
-                    style={{
-                      animation: `pinPulse ${1.8 + (idx % 5) * 0.3}s ease-in-out infinite`,
-                      animationDelay: `${idx * 0.2}s`,
-                    }}
-                  />
-                  <circle
-                    cx={pin.cx}
-                    cy={pin.cy}
-                    r="10"
-                    fill="#22c55e"
-                    opacity="0.15"
-                  />
-                </g>
-              ))}
-            </svg>
-          </div>
-
-          {/* ── SECTION CONTENT ── */}
           <div
             style={{
               maxWidth: 1200,
               margin: "0 auto",
-              padding: "4rem 1.5rem 0",
-              position: "relative",
-              zIndex: 2,
+              padding: "0 1.5rem",
             }}
           >
-            {/* Heading block */}
-            <div style={{ textAlign: "center", marginBottom: "3.5rem" }}>
+            {/* Section heading */}
+            <div style={{ textAlign: "center", marginBottom: "3rem" }}>
               <p
                 style={{
                   fontSize: 11,
@@ -2266,7 +2134,7 @@ export default function App() {
                   letterSpacing: "0.22em",
                   textTransform: "uppercase",
                   color: "#22c55e",
-                  marginBottom: 16,
+                  marginBottom: 14,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -2295,329 +2163,149 @@ export default function App() {
               </p>
               <h2
                 style={{
-                  fontSize: "clamp(2rem, 4vw, 3rem)",
+                  fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
                   fontWeight: 900,
                   color: "#ffffff",
-                  marginBottom: 16,
-                  lineHeight: 1.1,
+                  marginBottom: 12,
+                  lineHeight: 1.15,
                   letterSpacing: "-0.02em",
-                  textShadow: "0 2px 20px rgba(0,0,0,0.5)",
                 }}
               >
-                Local Public Adjusters{" "}
-                <span
-                  style={{
-                    color: "#22c55e",
-                    textShadow: "0 0 30px rgba(34,197,94,0.4)",
-                  }}
-                >
-                  Near You
-                </span>
+                Areas We <span style={{ color: "#22c55e" }}>Service</span>
               </h2>
               <p
                 style={{
                   color: "#94a3b8",
-                  fontSize: 16,
-                  maxWidth: 520,
+                  fontSize: 15,
+                  maxWidth: 560,
                   margin: "0 auto",
                   lineHeight: 1.7,
-                  fontWeight: 400,
                 }}
               >
-                Local adjusters available across Long Island, Queens, Brooklyn
-                &amp; Manhattan.
+                Insurance Claims Adjuster Services for all of Suffolk and Nassau
+                County Long Island, Queens, Brooklyn, and Manhattan.
               </p>
             </div>
 
-            {/* Coverage Cards */}
-            <div className="coverage-cards-grid">
-              {[
-                {
-                  title: "Long Island",
-                  items: [
-                    "Centereach",
-                    "Freeport",
-                    "Long Beach",
-                    "Lynbrook",
-                    "Massapequa",
-                    "Port Jefferson",
-                    "Sound Beach",
-                    "Stony Brook",
-                  ],
-                },
-                {
-                  title: "Queens",
-                  items: [
-                    "Broad Channel",
-                    "Howard Beach",
-                    "Jamaica",
-                    "Ozone Park",
-                    "Rockaway Park",
-                    "Springfield Gardens",
-                    "St. Albans",
-                    "Woodhaven",
-                  ],
-                },
-                {
-                  title: "Brooklyn",
-                  items: [
-                    "Bergen Beach",
-                    "Canarsie",
-                    "Coney Island",
-                    "Gerritsen Beach",
-                    "Gravesend",
-                    "Mill Basin",
-                    "Red Hook",
-                    "Sheepshead Bay",
-                  ],
-                },
-                {
-                  title: "Manhattan",
-                  items: [
-                    "Battery Park City",
-                    "Chelsea",
-                    "Chinatown",
-                    "East Harlem",
-                    "East Village",
-                    "Financial District",
-                    "Harlem",
-                    "Lower East Side",
-                    "SoHo",
-                    "Tribeca",
-                  ],
-                },
-              ].map((region) => (
-                <div key={region.title} className="coverage-card">
-                  {/* Subtle top glow line */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      left: "15%",
-                      right: "15%",
-                      height: 1,
-                      background:
-                        "linear-gradient(90deg, transparent, rgba(34,197,94,0.6), transparent)",
-                    }}
-                  />
-                  {/* Corner glow */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: -40,
-                      right: -40,
-                      width: 120,
-                      height: 120,
-                      borderRadius: "50%",
-                      background:
-                        "radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%)",
-                      pointerEvents: "none",
-                    }}
-                  />
-
-                  {/* Card header: icon + title */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 11,
-                      marginBottom: 22,
-                    }}
-                  >
-                    {/* Glowing pin icon */}
-                    <div
-                      style={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: 10,
-                        background: "rgba(34,197,94,0.1)",
-                        border: "1px solid rgba(34,197,94,0.25)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                        boxShadow: "0 0 12px rgba(34,197,94,0.2)",
-                      }}
-                    >
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
-                          fill="#22c55e"
-                          style={{ filter: "drop-shadow(0 0 4px #22c55e)" }}
-                        />
-                        <circle cx="12" cy="9" r="2.5" fill="#050d14" />
-                      </svg>
-                    </div>
-                    <h3
-                      style={{
-                        fontSize: 17,
-                        fontWeight: 800,
-                        color: "#f1f5f9",
-                        margin: 0,
-                        letterSpacing: "-0.01em",
-                      }}
-                    >
-                      {region.title}
-                    </h3>
-                  </div>
-
-                  {/* Divider */}
-                  <div
-                    style={{
-                      height: 1,
-                      background:
-                        "linear-gradient(90deg, rgba(34,197,94,0.3), rgba(34,197,94,0.06), transparent)",
-                      marginBottom: 18,
-                    }}
-                  />
-
-                  {/* Neighborhood list */}
-                  <ul
-                    style={{
-                      listStyle: "none",
-                      padding: 0,
-                      margin: 0,
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 9,
-                    }}
-                  >
-                    {region.items.map((name) => (
-                      <li
-                        key={name}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 8,
-                          color: "#94a3b8",
-                          fontSize: 13.5,
-                          fontWeight: 500,
-                          lineHeight: 1.3,
-                        }}
-                      >
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 14 14"
-                          aria-hidden="true"
-                          style={{ flexShrink: 0 }}
-                        >
-                          <circle
-                            cx="7"
-                            cy="7"
-                            r="3"
-                            fill="#22c55e"
-                            opacity="0.8"
-                          />
-                          <circle
-                            cx="7"
-                            cy="7"
-                            r="5.5"
-                            fill="none"
-                            stroke="#22c55e"
-                            strokeWidth="0.5"
-                            opacity="0.3"
-                          />
-                        </svg>
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            {/* Bottom CTA bar */}
-            <div
-              style={{
-                marginTop: 48,
-                background:
-                  "linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(21,128,61,0.15) 100%)",
-                border: "1px solid rgba(34,197,94,0.25)",
-                borderRadius: 16,
-                padding: "2rem 2.5rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                flexWrap: "wrap",
-                gap: 20,
-                backdropFilter: "blur(12px)",
-                boxShadow:
-                  "0 4px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05)",
-              }}
-            >
-              <div>
-                <p
+            {/* Two-column layout: Map left, Lists right */}
+            <div className="areas-two-col">
+              {/* LEFT — Google Map embed */}
+              <div className="areas-map-wrapper">
+                <iframe
+                  src="https://maps.google.com/maps?q=Long+Island,+New+York&t=&z=10&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="500"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Long Island & NYC Service Area Map"
+                />
+                {/* Map caption */}
+                <div
                   style={{
-                    fontSize: "clamp(1rem, 2vw, 1.2rem)",
-                    fontWeight: 800,
-                    color: "#ffffff",
-                    marginBottom: 4,
-                    lineHeight: 1.3,
-                    letterSpacing: "-0.01em",
+                    background: "rgba(10,22,40,0.95)",
+                    borderTop: "1px solid rgba(34,197,94,0.2)",
+                    padding: "12px 16px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
                   }}
                 >
-                  Serving All of Long Island, Queens, Brooklyn &amp; Manhattan
-                </p>
-                <p style={{ fontSize: 14, color: "#64748b", fontWeight: 500 }}>
-                  Get Your Free Claim Review — No upfront fees, we work for you.
-                </p>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                      fill="#22c55e"
+                    />
+                    <circle cx="12" cy="9" r="2.5" fill="#0a1628" />
+                  </svg>
+                  <span
+                    style={{ color: "#94a3b8", fontSize: 13, fontWeight: 500 }}
+                  >
+                    Long Island, Brooklyn, Queens &amp; Manhattan
+                  </span>
+                </div>
               </div>
-              <a
-                href="#contact"
-                data-ocid="areas.contact.button"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  background:
-                    "linear-gradient(135deg, #22c55e 0%, #16a34a 100%)",
-                  color: "#fff",
-                  fontWeight: 800,
-                  fontSize: 15,
-                  padding: "14px 28px",
-                  borderRadius: 10,
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  boxShadow: "0 4px 20px rgba(34,197,94,0.35)",
-                  transition: "transform 0.15s, box-shadow 0.15s",
-                  letterSpacing: "0.01em",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.transform =
-                    "translateY(-2px)";
-                  (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 8px 28px rgba(34,197,94,0.5)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.transform =
-                    "translateY(0)";
-                  (e.currentTarget as HTMLAnchorElement).style.boxShadow =
-                    "0 4px 20px rgba(34,197,94,0.35)";
-                }}
-              >
-                Start Free Review
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
+
+              {/* RIGHT — Region neighborhood lists */}
+              <div>
+                <div className="areas-regions-grid">
+                  {[
+                    {
+                      title: "Long Island",
+                      items: [
+                        "Centereach",
+                        "Freeport",
+                        "Long Beach",
+                        "Lynbrook",
+                        "Massapequa",
+                        "Port Jefferson",
+                        "Sound Beach",
+                        "Stony Brook",
+                      ],
+                    },
+                    {
+                      title: "Queens",
+                      items: [
+                        "Broad Channel",
+                        "Howard Beach",
+                        "Jamaica",
+                        "Ozone Park",
+                        "Rockaway Park",
+                        "Springfield Gardens",
+                        "St. Albans",
+                        "Woodhaven",
+                      ],
+                    },
+                    {
+                      title: "Brooklyn",
+                      items: [
+                        "Bergen Beach",
+                        "Canarsie",
+                        "Coney Island",
+                        "Gerritsen Beach",
+                        "Gravesend",
+                        "Mill Basin",
+                        "Red Hook",
+                        "Sheepshead Bay",
+                      ],
+                    },
+                    {
+                      title: "Manhattan",
+                      items: [
+                        "Battery Park City",
+                        "Chelsea",
+                        "Chinatown",
+                        "East Harlem",
+                        "East Village",
+                        "Financial District",
+                        "Harlem",
+                        "Lower East Side",
+                        "SoHo",
+                        "Tribeca",
+                      ],
+                    },
+                  ].map((region) => (
+                    <div key={region.title} className="areas-region-block">
+                      <h3>{region.title}</h3>
+                      <ul>
+                        {region.items.map((name) => (
+                          <li key={name}>
+                            <span className="areas-dot" aria-hidden="true" />
+                            {name}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -3933,8 +3621,17 @@ export default function App() {
             }}
           >
             <p style={{ color: "#6b7280", fontSize: 12, margin: 0 }}>
-              &copy; {year} 1800Adjusters. All rights reserved. We are a Network
-              of Licensed &amp; Bonded Public Insurance Adjusters.
+              &copy; {year}{" "}
+              <a
+                href="https://www.1800adjusters.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#22c55e", textDecoration: "none" }}
+              >
+                1800Adjusters&#x2122;
+              </a>{" "}
+              &ndash; Property Claims Done Right! &bull; We are a Network of
+              Licensed &amp; Bonded Public Insurance Adjusters.
             </p>
             <p style={{ color: "#6b7280", fontSize: 12, margin: 0 }}>
               Built with{" "}
