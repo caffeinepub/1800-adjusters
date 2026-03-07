@@ -2046,8 +2046,8 @@ export default function App() {
               to { transform: translateY(-6px); }
             }
             .coverage-card {
-              background: rgba(255,255,255,0.035);
-              border: 1px solid rgba(34,197,94,0.18);
+              background: rgba(255,255,255,0.04);
+              border: 1px solid rgba(34,197,94,0.45);
               border-radius: 18px;
               padding: 2rem 1.6rem 1.75rem;
               position: relative;
@@ -2055,12 +2055,12 @@ export default function App() {
               transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
               backdrop-filter: blur(16px);
               -webkit-backdrop-filter: blur(16px);
-              box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+              box-shadow: 0 4px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(34,197,94,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
             }
             .coverage-card:hover {
-              border-color: rgba(34,197,94,0.55);
+              border-color: rgba(34,197,94,0.8);
               transform: translateY(-6px);
-              box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.2), 0 0 30px rgba(34,197,94,0.08), inset 0 1px 0 rgba(255,255,255,0.1);
+              box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.3), 0 0 40px rgba(34,197,94,0.12), inset 0 1px 0 rgba(255,255,255,0.1);
             }
             .coverage-cards-grid {
               display: grid;
