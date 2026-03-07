@@ -12,6 +12,27 @@ export default function App() {
   });
   const [formStatus, setFormStatus] = useState<"idle" | "success">("idle");
 
+  // Hero lead form state
+  const [leadData, setLeadData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    damageType: "",
+  });
+  const [leadStatus, setLeadStatus] = useState<"idle" | "success">("idle");
+
+  function handleLeadChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) {
+    setLeadData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  }
+
+  function handleLeadSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLeadStatus("success");
+    setLeadData({ name: "", phone: "", email: "", damageType: "" });
+  }
+
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
@@ -281,7 +302,7 @@ export default function App() {
           id="home"
           style={{
             position: "relative",
-            minHeight: 620,
+            minHeight: 660,
             display: "flex",
             alignItems: "center",
             overflow: "hidden",
@@ -302,18 +323,18 @@ export default function App() {
               zIndex: 0,
             }}
           />
-          {/* Dark overlay — heavier on the left so text pops */}
+          {/* Dark overlay */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(to right, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.25) 100%)",
+                "linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.72) 60%, rgba(0,0,0,0.55) 100%)",
               zIndex: 1,
             }}
           />
 
-          {/* Content */}
+          {/* Split layout content */}
           <div
             style={{
               maxWidth: 1200,
@@ -322,17 +343,22 @@ export default function App() {
               width: "100%",
               position: "relative",
               zIndex: 2,
+              display: "grid",
+              gridTemplateColumns: "1fr 420px",
+              gap: "3rem",
+              alignItems: "center",
             }}
+            className="hero-split-grid"
           >
-            {/* Left-aligned copy — max ~50% width */}
-            <div style={{ maxWidth: 580 }}>
+            {/* LEFT: headline + bullets + CTA */}
+            <div>
               <h1
                 style={{
                   color: "#fff",
-                  fontSize: "clamp(2.2rem, 4.5vw, 3.5rem)",
+                  fontSize: "clamp(2rem, 4vw, 3.2rem)",
                   fontWeight: 800,
                   lineHeight: 1.1,
-                  margin: "0 0 20px",
+                  margin: "0 0 18px",
                   textShadow: "0 2px 8px rgba(0,0,0,0.5)",
                 }}
               >
@@ -353,9 +379,9 @@ export default function App() {
               <p
                 style={{
                   color: "#e5e7eb",
-                  fontSize: 17,
+                  fontSize: 16,
                   lineHeight: 1.6,
-                  marginBottom: 28,
+                  marginBottom: 24,
                   textShadow: "0 1px 4px rgba(0,0,0,0.6)",
                 }}
               >
@@ -420,7 +446,7 @@ export default function App() {
                     color: "#fff",
                     fontWeight: 700,
                     fontSize: 16,
-                    padding: "15px 30px",
+                    padding: "14px 28px",
                     borderRadius: 8,
                     textDecoration: "none",
                     boxShadow: "0 4px 14px rgba(34,197,94,0.4)",
@@ -437,7 +463,7 @@ export default function App() {
                     color: "#fff",
                     fontWeight: 700,
                     fontSize: 16,
-                    padding: "15px 30px",
+                    padding: "14px 28px",
                     borderRadius: 8,
                     textDecoration: "none",
                     border: "2px solid rgba(255,255,255,0.7)",
@@ -448,13 +474,233 @@ export default function App() {
                 </a>
               </div>
             </div>
+
+            {/* RIGHT: lead form card */}
+            <div
+              style={{
+                background: "rgba(255,255,255,0.97)",
+                borderRadius: 14,
+                padding: "2rem 1.75rem",
+                boxShadow: "0 16px 48px rgba(0,0,0,0.35)",
+                backdropFilter: "blur(12px)",
+                border: "1px solid rgba(34,197,94,0.25)",
+              }}
+            >
+              {/* Card header */}
+              <div
+                style={{
+                  background:
+                    "linear-gradient(135deg, #15803d 0%, #22c55e 100%)",
+                  borderRadius: 10,
+                  padding: "14px 18px",
+                  marginBottom: 20,
+                  textAlign: "center",
+                }}
+              >
+                <p
+                  style={{
+                    color: "#fff",
+                    fontWeight: 800,
+                    fontSize: 16,
+                    margin: 0,
+                    lineHeight: 1.3,
+                  }}
+                >
+                  Get a Free Claim Review
+                </p>
+                <p
+                  style={{
+                    color: "rgba(255,255,255,0.85)",
+                    fontSize: 12,
+                    margin: "4px 0 0",
+                  }}
+                >
+                  Takes less than 60 seconds
+                </p>
+              </div>
+
+              {leadStatus === "success" ? (
+                <div
+                  data-ocid="hero.lead_form.success_state"
+                  style={{
+                    background: "#f0fdf4",
+                    border: "1px solid #bbf7d0",
+                    borderRadius: 8,
+                    padding: "20px 16px",
+                    textAlign: "center",
+                  }}
+                >
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                    style={{ margin: "0 auto 10px", display: "block" }}
+                  >
+                    <circle cx="12" cy="12" r="10" fill="#22c55e" />
+                    <path
+                      d="M8 12l3 3 5-5"
+                      stroke="#fff"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <p
+                    style={{
+                      color: "#15803d",
+                      fontWeight: 700,
+                      fontSize: 15,
+                      margin: 0,
+                    }}
+                  >
+                    Request received!
+                  </p>
+                  <p
+                    style={{
+                      color: "#374151",
+                      fontSize: 13,
+                      marginTop: 6,
+                    }}
+                  >
+                    We'll be in touch within 24 hours.
+                  </p>
+                </div>
+              ) : (
+                <form
+                  data-ocid="hero.lead_form"
+                  onSubmit={handleLeadSubmit}
+                  style={{ display: "flex", flexDirection: "column", gap: 12 }}
+                >
+                  <input
+                    name="name"
+                    value={leadData.name}
+                    onChange={handleLeadChange}
+                    placeholder="Your Full Name"
+                    required
+                    data-ocid="hero.lead_form.name.input"
+                    style={{
+                      padding: "11px 14px",
+                      borderRadius: 7,
+                      border: "1.5px solid #e5e7eb",
+                      fontSize: 14,
+                      outline: "none",
+                      color: "#111827",
+                      background: "#f9fafb",
+                      width: "100%",
+                      boxSizing: "border-box",
+                    }}
+                  />
+                  <input
+                    name="phone"
+                    type="tel"
+                    value={leadData.phone}
+                    onChange={handleLeadChange}
+                    placeholder="Phone Number"
+                    required
+                    data-ocid="hero.lead_form.phone.input"
+                    style={{
+                      padding: "11px 14px",
+                      borderRadius: 7,
+                      border: "1.5px solid #e5e7eb",
+                      fontSize: 14,
+                      outline: "none",
+                      color: "#111827",
+                      background: "#f9fafb",
+                      width: "100%",
+                      boxSizing: "border-box",
+                    }}
+                  />
+                  <input
+                    name="email"
+                    type="email"
+                    value={leadData.email}
+                    onChange={handleLeadChange}
+                    placeholder="Email Address"
+                    required
+                    data-ocid="hero.lead_form.email.input"
+                    style={{
+                      padding: "11px 14px",
+                      borderRadius: 7,
+                      border: "1.5px solid #e5e7eb",
+                      fontSize: 14,
+                      outline: "none",
+                      color: "#111827",
+                      background: "#f9fafb",
+                      width: "100%",
+                      boxSizing: "border-box",
+                    }}
+                  />
+                  <select
+                    name="damageType"
+                    value={leadData.damageType}
+                    onChange={handleLeadChange}
+                    required
+                    data-ocid="hero.lead_form.damage_type.select"
+                    style={{
+                      padding: "11px 14px",
+                      borderRadius: 7,
+                      border: "1.5px solid #e5e7eb",
+                      fontSize: 14,
+                      outline: "none",
+                      color: leadData.damageType ? "#111827" : "#6b7280",
+                      background: "#f9fafb",
+                      width: "100%",
+                      boxSizing: "border-box",
+                      appearance: "none",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <option value="" disabled>
+                      Type of Damage
+                    </option>
+                    <option value="fire">Fire Damage</option>
+                    <option value="water">Water / Flood Damage</option>
+                    <option value="storm">Storm / Wind Damage</option>
+                    <option value="theft">Theft / Vandalism</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <button
+                    type="submit"
+                    data-ocid="hero.lead_form.submit_button"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #22c55e 0%, #15803d 100%)",
+                      color: "#fff",
+                      fontWeight: 800,
+                      fontSize: 15,
+                      padding: "13px 20px",
+                      borderRadius: 8,
+                      border: "none",
+                      cursor: "pointer",
+                      width: "100%",
+                      boxShadow: "0 4px 14px rgba(34,197,94,0.4)",
+                      letterSpacing: "0.01em",
+                    }}
+                  >
+                    Get My Free Review
+                  </button>
+                  <p
+                    style={{
+                      color: "#6b7280",
+                      fontSize: 11,
+                      textAlign: "center",
+                      margin: 0,
+                    }}
+                  >
+                    No upfront fees. No obligation.
+                  </p>
+                </form>
+              )}
+            </div>
           </div>
         </section>
 
         {/* ── WHY CHOOSE US ── */}
         <section
           id="why-hire"
-          style={{ background: "#fff", padding: "5rem 1.5rem" }}
+          style={{ background: "#f3f4f6", padding: "5rem 1.5rem" }}
         >
           <div
             style={{
@@ -596,7 +842,7 @@ export default function App() {
         {/* ── FEATURE CARDS ── */}
         <section
           style={{
-            background: "#f9fafb",
+            background: "#fff",
             padding: "4rem 1.5rem",
             borderTop: "1px solid #e5e7eb",
           }}
@@ -904,10 +1150,10 @@ export default function App() {
                   title: "Residential Claims",
                   desc: "Protect your home and assets with our tailored claim services. We're your shield against unfair settlements, from devastating storms to unexpected fires. Our experts ensure every damage is accounted for, maximizing your claim.",
                   items: [
-                    "Fire Damage",
-                    "Water Damage",
-                    "Flood Damage",
                     "Storm damage",
+                    "Structural damage",
+                    "Theft & vandalism",
+                    "Natural disasters",
                   ],
                   link: "Residential Claims",
                 },
@@ -2062,7 +2308,7 @@ export default function App() {
         </section>
 
         {/* ── KEY BENEFITS ── */}
-        <section style={{ background: "#f8fafc", padding: "5rem 1.5rem" }}>
+        <section style={{ background: "#fff", padding: "5rem 1.5rem" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto" }}>
             {/* Header */}
             <div style={{ textAlign: "center", marginBottom: "3rem" }}>
@@ -2312,7 +2558,7 @@ export default function App() {
         <section
           id="about"
           style={{
-            background: "#f8faf8",
+            background: "#f3f4f6",
             padding: "5rem 1.5rem",
             position: "relative",
             overflow: "hidden",
@@ -2425,42 +2671,6 @@ export default function App() {
 
               {/* Right: content */}
               <div>
-                {/* Claim type tabs */}
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 12,
-                    marginBottom: 32,
-                    flexWrap: "wrap",
-                  }}
-                >
-                  {[
-                    { label: "Fire Damage", icon: "🔥" },
-                    { label: "Water Damage", icon: "💧" },
-                    { label: "Flood Damage", icon: "🌊" },
-                    { label: "Smoke Damage", icon: "💨" },
-                  ].map((tag) => (
-                    <span
-                      key={tag.label}
-                      style={{
-                        background: "rgba(22,163,74,0.08)",
-                        border: "1px solid rgba(22,163,74,0.4)",
-                        color: "#16a34a",
-                        fontWeight: 700,
-                        fontSize: 13,
-                        padding: "6px 14px",
-                        borderRadius: 999,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 6,
-                      }}
-                    >
-                      <span>{tag.icon}</span>
-                      {tag.label}
-                    </span>
-                  ))}
-                </div>
-
                 <p
                   style={{
                     color: "#475569",

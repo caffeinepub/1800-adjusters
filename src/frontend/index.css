@@ -108,3 +108,9 @@
   .desktop-nav { display: none !important; }
   .mobile-nav { display: block !important; }
 }
+
+@media (max-width: 900px) {
+  .hero-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
